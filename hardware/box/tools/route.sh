@@ -22,7 +22,13 @@ for i in $(seq 1 ${TRIES:-10}); do
   if ! $KP tools/widen.py; then echo "try $i: supply or K-line left thin, again"; continue; fi
   $K pcb drc --schematic-parity --format json -o /tmp/box-drc.json box.kicad_pcb > /dev/null
   if python3 -c "import json, sys; d = json.load(open('/tmp/box-drc.json')); e = [v for v in d['violations'] if v['severity'] == 'error' and v['type'] != 'starved_thermal']; [print('starved thermal (tools/stitch.py):', [i['description'] for i in v['items']]) for v in d['violations'] if v['type'] == 'starved_thermal']; sys.exit(bool(e or d['unconnected_items'] or d['schematic_parity']))"; then
-    [ "$LAYERS" = 2 ] && $KP tools/autostitch.py box.kicad_pcb 2>/dev/null | grep "GND vias now"
+    if [ "$LAYERS" = 2 ]; then
+      $KP tools/autostitch.py box.kicad_pcb 1.25 2>/dev/null | grep "GND " | tee /tmp/box-stitch.log
+      # a route that cuts a pour off leaves its layer short of ground: below the floor, again
+      if ! python3 -c "import re, sys; a = dict(re.findall(r'GND fill (\S+): (\d+)', open('/tmp/box-stitch.log').read())); sys.exit(int(a.get('F.Cu', 0)) < ${FILL_F:-2700} or int(a.get('B.Cu', 0)) < ${FILL_B:-2300})"; then
+        echo "try $i: GND fill under ${FILL_F:-2700}/${FILL_B:-2300} mm2, again"; continue
+      fi
+    fi
     echo "try $i: routed, DRC clean"; exit 0
   fi
   echo "try $i: DRC not clean, again"
