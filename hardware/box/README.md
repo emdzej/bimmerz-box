@@ -59,6 +59,11 @@ the KiCad files by hand, or the next run overwrites them.
   C13 10 µF on 3V3 at the socket. The car side: OBD 3/11 (TX) and 12/13 (RX)
   run to J5, a 1x4 header, and a short RJ45 pigtail goes from there into the
   module's jack. There are no magnetics on our board; the jack has them.
+  The pigtail, in RJ45 terms: plug pin 1 → J5-1 (OBD 3, TX+), 2 → J5-2 (OBD 11, TX−),
+  3 → J5-3 (OBD 12, RX+), 6 → J5-4 (OBD 13, RX−); keep each pair twisted.
+  Height: on 8.5 mm sockets the module stands about 26 mm above our board (socket,
+  header plastic, its PCB, the 13.5 mm jack), twice the P4 module; the case has to
+  allow for it, or use low-profile sockets (or solder the module) to bring it down.
   Everything else works with the sockets empty (bom.csv's Fit column marks the
   optional parts). DoIP activation (Q1, Q2, R10, R11, R13) only makes sense with
   the module and is a second optional group. R12 stays fitted, because it also
@@ -151,6 +156,10 @@ the bus lines and 3V3 0.3 mm; the rest 0.25 mm.
   TxD/SEN/STA V_IH 0.75·VCC, Figure 8's application circuit). One deviation: VS has
   10 µF + 47 nF where Figure 8 shows 100 µF; decide whether a 100 µF electrolytic
   is worth the room.
+- Before the next re-route (from the routed-board review): 71 vias are 0.5/0.25 mm, so check
+  the fab's minimum drill or make them 0.6/0.3; tighten the ERX pair to about 0.45 mm
+  with 1.5 mm or more between the pairs; widen 5V (buck → module pin 39, about 47 mm)
+  to 0.8 mm where it fits.
 - The OBD Ethernet pairs to J5 (about 55 mm, line side, no magnetics on the board):
   each pair side by side on one layer, clear of the buck's SW node.
 - J4's right row (GND 3V3 3V3 NC RST MISO) comes from the module's drawing only;
