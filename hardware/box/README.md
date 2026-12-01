@@ -2,8 +2,8 @@
 
 *Draft, not built. State 2026-12-01: ERC 0 errors; routed on 2 layers, DRC 0 errors,
 0 unconnected, 0 parity issues (2 warnings: J1's and J3's footprints differ from the
-library, their edge silk removed). 267 GND vias (stitching between the pours, autostitch.py; all vias 0.6/0.3);
-the buck's, its caps', the TVS's and U12's GND pads poured solid. The OBD plug sits on the
+library, their edge silk removed). 248 GND vias (stitching between the pours, autostitch.py; all vias 0.6/0.3);
+the buck's, its caps', the TVS's, U12's and the module socket's pin 28 GND pads poured solid. The OBD plug sits on the
 board's centre line (pins x −8..20, the board x −22.65..34.65); 5V runs 0.6 mm (Supply class). Circuit, placement and
 the routed board (b948eab) reviewed; this re-route (plug centred, vias, 5V) not yet.*
 
@@ -48,8 +48,11 @@ the KiCad files by hand, or the next run overwrites them.
   its ±12 V), R13 510 Ω to OBD pin 8.
 - **L-line**: Q3 2N7002 pulls OBD pin 15 low through R35 100 Ω (limits it if
   the pin sits at 12 V in some car).
-- **CAN**: U4 TJA1051T/3 (S tied low: always on), L2 744232102 common-mode
-  choke, D4 NUP2105L, to OBD 6/14. No termination (the car's gateway has it).
+- **CAN**: U4 TJA1051T/3, L2 744232102 common-mode choke, D4 NUP2105L, to OBD
+  6/14. No termination (the car's gateway has it). S comes from GPIO51 with R36 10k to
+  3V3: the transceiver is silent (listen-only) by default, through boot, a reset or a
+  crash, until the firmware pulls S low to transmit (nothing goes onto the car's bus
+  without the firmware saying so).
 - **Ethernet (DoIP), optional**: a plug-in W5500 Lite module (J4: WIZnet W5500,
   HanRun HR961160C RJ45 with the magnetics inside, 23 x 25 mm, 3.3 V) on two
   1x6 female headers, its jack opening at the back wall beside the P4's USB-C.
@@ -88,7 +91,7 @@ end, 21–40 up the right):
 | Pin | GPIO | Net |
 |---|---|---|
 | 1 | GPIO52 | CAN_TX |
-| 2 | GPIO51 | LED_COMM |
+| 2 | GPIO51 | CAN_S |
 | 4 | GPIO31 | LED_WIFI |
 | 5 | GPIO30 | IBUS_SEN |
 | 6 | GPIO29 | IBUS_EN |
@@ -105,6 +108,7 @@ end, 21–40 up the right):
 | 25 | GPIO33 | K8_EN |
 | 26 | GPIO32 | DOIP_ACT |
 | 27 | GPIO27 | LLINE_DRV |
+| 29 | GPIO26 | LED_COMM |
 | 30 | RUN | RUN |
 | 31 | GPIO23 | CAN_RX |
 | 32 | GPIO22 | MULTI |
@@ -114,9 +118,9 @@ end, 21–40 up the right):
 | 39 | VSYS | 5V |
 
 GPIO7/8 (the module's I2C, with its codec and 2.2k pull-ups) and GPIO24/25
-(its USB) are left alone. GPIO26 is free: it is one of the P4's USB
-FS PHY pins, so CAN_TX went to GPIO52 instead (a PHY pin's level at reset isn't known; low
-on TXD would hold CAN dominant until the TJA1051's time-out).
+(its USB) are left alone. GPIO26 is one of the P4's USB FS PHY pins, its level at reset
+unknown: it drives the COMM LED (harmless if it blinks at boot), while CAN_TX (GPIO52) and
+CAN_S (GPIO51) are on plain pins.
 
 ## Building it
 

@@ -19,3 +19,4 @@ gerbers/
 *.gbr
 *.drl
 *.zip
+.DS_Store

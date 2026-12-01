@@ -12,7 +12,8 @@ around it the car side:
   is driven by K8_EN AND NOT DOIP_ACT (U9, U10): it can't close while DoIP puts 12 V on pin 8.
 - DoIP activation: Q1 AO3401 high side, gate from Q2, 510 Ω to OBD pin 8.
 - L-line: Q3 2N7002 pulls OBD pin 15 low.
-- CAN: TJA1051T/3, L2 common-mode choke, D4 NUP2105L, to OBD 6/14. S tied low (always on).
+- CAN: TJA1051T/3, L2 common-mode choke, D4 NUP2105L, to OBD 6/14. S from GPIO51 with R36 10k to 3V3:
+  silent (listen-only) until the firmware pulls it low, also through boot and a crash.
 - Ethernet (DoIP), optional: a W5500 Lite module on SPI (the P4's RMII pins TXD0/TXD1 are GPIO34/35
   or 41/42, none on the module's headers) in two 1x6 sockets, its RJ45 (magnetics inside) at the
   back wall; J5 brings OBD 3/11/12/13 to a short RJ45 pigtail into that jack.
@@ -48,7 +49,7 @@ MOD = {
     # left column (pins 1-20, back to front)
     "15": "ETH_SCLK", "14": "ETH_MOSI", "12": "ETH_MISO", "11": "ETH_CS", "10": "ETH_INT",
     "9": "IBUS_TX", "7": "IBUS_RX", "6": "IBUS_EN", "5": "IBUS_SEN",
-    "4": "LED_WIFI", "2": "LED_COMM",
+    "4": "LED_WIFI", "29": "LED_COMM", "2": "CAN_S",
     # right column (pins 21-40, front to back)
     "21": "KTX", "22": "KRX", "24": "K7_EN", "25": "K8_EN", "26": "DOIP_ACT", "27": "LLINE_DRV",
     "1": "CAN_TX", "31": "CAN_RX", "32": "MULTI", "34": "LED_FAULT", "35": "VBAT_SENSE",
@@ -114,7 +115,8 @@ PARTS = [
 
     # ---- CAN
     ("U4", "Interface_CAN_LIN:TJA1051T-3", "TJA1051T/3", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-     {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "GND"}, (11.0, -18.5, 0, "B")),
+     {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "CAN_S"}, (11.0, -18.5, 0, "B")),
+    ("R36", *r("10k"), {"1": "3V3", "2": "CAN_S"}, (21.0, -21.6, 0, "B")),  # S high: silent until the firmware pulls it low
     ("L2", "Filter:Choke_CommonMode_FerriteCore_1423", "744232102 (WE-SL2)", "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
      {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.0, 180, "B")),
     ("D4", "Power_Protection:NUP2105L", "NUP2105L", SOT23, {"1": "CANH_OBD", "2": "CANL_OBD", "3": "GND"}, (19.3, -25.0, 0, "B")),

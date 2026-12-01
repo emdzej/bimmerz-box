@@ -7,7 +7,7 @@ silk) are rule areas, so DRC takes those vias out too."""
 import json, os, subprocess, sys, pcbnew
 
 K = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-SOLID = ("U1", "C1", "C2", "C4", "C35", "D2", "U12")  # U12: its GND pad gets one spoke only  # the buck and its input/output caps, the TVS
+SOLID = ("U1", "C1", "C2", "C4", "C35", "D2", "U12", "U2.28")  # REF or REF.PAD; U2.28: a header GND pin left with one spoke  # U12: its GND pad gets one spoke only  # the buck and its input/output caps, the TVS
 path = sys.argv[1]
 pitch = float(sys.argv[2]) if len(sys.argv) > 2 else 2.5
 mm = pcbnew.FromMM
@@ -15,9 +15,9 @@ mm = pcbnew.FromMM
 b = pcbnew.LoadBoard(path)
 gnd = b.FindNet("GND")
 for fp in b.GetFootprints():
-    if fp.GetReference() in SOLID:
-        for p in fp.Pads():
-            if p.GetNetname() == "GND": p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for p in fp.Pads():
+        if p.GetNetname() == "GND" and (fp.GetReference() in SOLID or f"{fp.GetReference()}.{p.GetNumber()}" in SOLID):
+            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pours = [z for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"]
 

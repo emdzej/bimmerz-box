@@ -292,6 +292,10 @@
   "1": "/LLINE_Q",
   "2": "/LLINE"
  },
+ "R36": {
+  "1": "3V3",
+  "2": "/CAN_S"
+ },
  "R4": {
   "1": "/VBAT_SENSE",
   "2": "GND"
@@ -358,7 +362,7 @@
   "17": "unconnected-(U2-GPIO7-Pad17)",
   "18": "GND",
   "19": "unconnected-(U2-GPIO24-Pad19)",
-  "2": "/LED_COMM",
+  "2": "/CAN_S",
   "20": "unconnected-(U2-GPIO25-Pad20)",
   "21": "/KTX",
   "22": "/KRX",
@@ -368,7 +372,7 @@
   "26": "/DOIP_ACT",
   "27": "/LLINE_DRV",
   "28": "GND",
-  "29": "unconnected-(U2-GPIO26-Pad29)",
+  "29": "/LED_COMM",
   "3": "GND",
   "30": "/RUN",
   "31": "/CAN_RX",
@@ -406,7 +410,7 @@
   "5": "3V3",
   "6": "/CANL",
   "7": "/CANH",
-  "8": "GND"
+  "8": "/CAN_S"
  },
  "U6": {
   "1": "/IBUS_VS",
