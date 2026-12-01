@@ -39,7 +39,10 @@ BOARD = (-22.65, -83.0, 34.65, 2.25)  # x0, y0, x1, y1; 16 mm wider on the left 
 # the module: centre at (14, -47), USB-C end at the back (y -82), the antenna end toward the plug
 # (its overhang ends at y -6.1): no copper under the antenna
 MODULE = (14.0, -47.0)
-ANTENNA_KEEPOUT = (6.5, -14.5, 21.5, -5.8)  # to y -5.8: the antenna ends at -6.1; OBD 12/13 need the channel  # the antenna is 13 mm wide, x 7.5..20.5
+# both module variants: the -DB's ESP32-C5 antenna ends at -6.1; the ESP32-P4-WIFI6's (C6-MINI-1)
+# meander runs from its board end (71 mm from the USB end: y -11.0) to 5.5 mm in (y -16.5),
+# measured off Waveshare's drawing. To y -5.8: OBD 12/13 need the channel. 13 mm wide, x 7.5..20.5
+ANTENNA_KEEPOUT = (6.5, -17.0, 21.5, -5.8)
 
 # GPIOs (module pins): see docs; GPIO7/8 are the module's I2C (codec, 2.2k pull-ups), GPIO24/25
 # its USB header, so unused here
@@ -115,13 +118,13 @@ PARTS = [
 
     # ---- CAN
     ("U4", "Interface_CAN_LIN:TJA1051T-3", "TJA1051T/3", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-     {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "CAN_S"}, (11.0, -18.5, 0, "B")),
-    ("R36", *r("10k"), {"1": "3V3", "2": "CAN_S"}, (21.0, -21.6, 0, "B")),  # S high: silent until the firmware pulls it low
+     {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "CAN_S"}, (11.0, -19.4, 0, "B")),  # pads clear of the antenna keep-out (y -17)
+    ("R36", *r("10k"), {"1": "3V3", "2": "CAN_S"}, (21.0, -23.0, 0, "B")),  # S high: silent until the firmware pulls it low
     ("L2", "Filter:Choke_CommonMode_FerriteCore_1423", "744232102 (WE-SL2)", "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
-     {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.0, 180, "B")),
-    ("D4", "Power_Protection:NUP2105L", "NUP2105L", SOT23, {"1": "CANH_OBD", "2": "CANL_OBD", "3": "GND"}, (19.3, -25.0, 0, "B")),
-    ("C11", *c("100nF"), {"1": "5V", "2": "GND"}, (17.5, -16.8, 0, "B")),
-    ("C12", *c("100nF"), {"1": "3V3", "2": "GND"}, (17.5, -19.6, 0, "B")),
+     {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.9, 180, "B")),
+    ("D4", "Power_Protection:NUP2105L", "NUP2105L", SOT23, {"1": "CANH_OBD", "2": "CANL_OBD", "3": "GND"}, (19.3, -25.9, 0, "B")),
+    ("C11", *c("100nF"), {"1": "5V", "2": "GND"}, (17.5, -17.9, 0, "B")),
+    ("C12", *c("100nF"), {"1": "3V3", "2": "GND"}, (17.5, -20.6, 0, "B")),
 
     # ---- Ethernet (optional): a W5500 Lite module (W5500, HanRun HR961160C jack with the magnetics
     # inside) on two 1x6 female headers, its jack opening at the back wall. Its pairs come back from

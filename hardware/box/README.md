@@ -2,7 +2,7 @@
 
 *Draft, not built. State 2026-12-01: ERC 0 errors; routed on 2 layers, DRC 0 errors,
 0 unconnected, 0 parity issues (2 warnings: J1's and J3's footprints differ from the
-library, their edge silk removed). 608 GND vias (stitching between the pours, autostitch.py, which also joins pour pieces the route cut off; route.sh fails a route that leaves GND fill under 2700 mm2 on F.Cu or 2300 on B.Cu, or any DRC warning but the library mismatches; all vias 0.6/0.3);
+library, their edge silk removed). 786 GND vias (stitching between the pours, autostitch.py, which also joins pour pieces the route cut off; route.sh fails a route that leaves GND fill under 2700 mm2 on F.Cu or 2300 on B.Cu, or any DRC warning but the library mismatches; all vias 0.6/0.3);
 the buck's, its caps', the TVS's, U12's and the module socket's pin 28 GND pads poured solid. The OBD plug sits on the
 board's centre line (pins x −8..20, the board x −22.65..34.65); 5V runs 0.6 mm (Supply class). Circuit, placement and
 the routed board (b948eab) reviewed; this re-route (plug centred, vias, 5V) not yet.*
@@ -20,8 +20,13 @@ the KiCad files by hand, or the next run overwrites them.
 ## The circuit
 
 - **The module** sits on two 1x20 female headers (8.5 mm; rows 17.78 mm
-  apart), its USB-C at the back edge, its ESP32-C5 antenna over the plug end. A
-  keep-out under the antenna's overhang covers every layer. It is populated on
+  apart), its USB-C at the back edge, its antenna over the plug end. Either
+  variant fits: the ESP32-P4-WIFI6-DB (ESP32-C5) or the ESP32-P4-WIFI6 (ESP32-C6): the
+  same header pinout (all 26 GPIOs we use, the rails and RUN, checked against the WIFI6
+  schematic) and the same mounting holes (1.4 and 55.6 mm from the USB-C end). The C6 board
+  is 71 mm long and its C6-MINI-1 antenna runs from its end (y -11.0) to 5.5 mm in (y -16.5,
+  off Waveshare's drawing); the C5's ends at -6.1. A keep-out from y -17.0 to -5.8 covers
+  both, on every layer; U4, C11, C12 sit just behind it. It is populated on
   both sides, and its underside faces our board: the ESP32-P4 itself, the TF
   slot by the USB-C end, the SPK connector near the antenna end. That side
   sits about 11.5 mm up (the socket plus the male headers' plastic). Our parts
@@ -154,6 +159,8 @@ the bus lines and 3V3 0.3 mm; the rest 0.25 mm.
 
 ## To check before ordering
 
+- The C6 variant's antenna position on a real ESP32-P4-WIFI6 (taken from Waveshare's
+  drawing): its meander within y -17.0..-11.0 on our board.
 - The module footprint against a real ESP32-P4-WIFI6-DB: pin 1 4.52 mm from
   the USB-C end, rows 17.78 mm apart, the mounting holes (1.43 and 55.59 mm
   from that end, on the row lines). Taken from Waveshare's size drawing.

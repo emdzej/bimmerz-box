@@ -7,7 +7,7 @@ silk) are rule areas, so DRC takes those vias out too."""
 import json, os, subprocess, sys, pcbnew
 
 K = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-SOLID = ("U1", "C1", "C2", "C4", "C35", "D2", "U12", "U2.28")  # REF or REF.PAD; U2.28: a header GND pin left with one spoke  # U12: its GND pad gets one spoke only  # the buck and its input/output caps, the TVS
+SOLID = ("U1", "C1", "C2", "C4", "C35", "D2", "U12", "U2.28", "R2.2")  # REF or REF.PAD; U2.28: a header GND pin left with one spoke  # U12: its GND pad gets one spoke only  # the buck and its input/output caps, the TVS
 path = sys.argv[1]
 pitch = float(sys.argv[2]) if len(sys.argv) > 2 else 2.5
 mm = pcbnew.FromMM

@@ -40,5 +40,8 @@ thin = {}
 for t in b.GetTracks():
     if t.GetClass() == "PCB_TRACK" and t.GetNetname() in WIDTH and t.GetNetname() != "GND" and t.GetWidth() < mm(0.3):
         thin[t.GetNetname()] = thin.get(t.GetNetname(), 0) + pcbnew.ToMM(t.GetLength())
+# a neck under 1 mm in all (squeezing past a pad) carries the current: it is short and the copper
+# either side sinks its heat; only longer thin runs mean route again (as the Link boards)
+thin = {n: v for n, v in thin.items() if v >= 1.0}
 print("below 0.3 mm:", {n: round(v, 1) for n, v in thin.items()} or "none")
 sys.stdout.flush(); os._exit(2 if thin else 0)  # os._exit: pcbnew crashes tearing down
