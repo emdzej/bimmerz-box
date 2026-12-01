@@ -115,7 +115,7 @@ PARTS = [
     # ---- CAN
     ("U4", "Interface_CAN_LIN:TJA1051T-3", "TJA1051T/3", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
      {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "GND"}, (11.0, -18.5, 0, "B")),
-    ("L2", "Filter:Choke_CommonMode_FerriteCore_1234", "744232102 (WE-SL2)", "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
+    ("L2", "Filter:Choke_CommonMode_FerriteCore_1423", "744232102 (WE-SL2)", "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
      {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.0, 180, "B")),
     ("D4", "Power_Protection:NUP2105L", "NUP2105L", SOT23, {"1": "CANH_OBD", "2": "CANL_OBD", "3": "GND"}, (19.3, -25.0, 0, "B")),
     ("C11", *c("100nF"), {"1": "5V", "2": "GND"}, (17.5, -16.8, 0, "B")),
