@@ -45,10 +45,14 @@ for z in pours: z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 added = 0
 have = [(pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
+# drilled pads: a via's 0.3 mm drill keeps 0.25 mm (the hole-to-hole rule) plus a margin off them
+holes = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), pcbnew.ToMM(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2)
+         for fp in b.GetFootprints() for p in fp.Pads() if p.GetDrillSize().x > 0]
+def near_hole(x, y): return any(((hx - x) ** 2 + (hy - y) ** 2) ** 0.5 < r + 0.15 + 0.3 for hx, hy, r in holes)
 for i, (x, y) in enumerate(grid):
     if True:
         coarse = round((x - x0) / pitch) % 2 == 0 and round((y - y0) / pitch) % 2 == 0
-        if ((x, y) in normal or (coarse and gnd_at(x, y))) and not any(abs(vx - x) < 0.9 and abs(vy - y) < 0.9 for vx, vy in have):  # run twice: no doubles
+        if ((x, y) in normal or (coarse and gnd_at(x, y))) and not near_hole(x, y) and not any(abs(vx - x) < 0.9 and abs(vy - y) < 0.9 for vx, vy in have):  # run twice: no doubles
             v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
             v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(gnd); b.Add(v); added += 1
 for z, m in zip(pours, modes): z.SetIslandRemovalMode(m)
@@ -63,7 +67,7 @@ for rnd in range(8):
     d = json.load(open("/tmp/autostitch-drc.json"))
     bad = set()
     for v in d["violations"]:
-        if v["severity"] != "error": continue
+        if v["type"] == "lib_footprint_mismatch": continue  # warnings too: hole_to_hole is one
         for it in v["items"]:
             if it["description"].startswith("Via ") and "[GND]" in it["description"]:
                 bad.add((round(it["pos"]["x"], 3), round(it["pos"]["y"], 3)))
