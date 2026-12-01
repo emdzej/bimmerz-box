@@ -28,10 +28,29 @@ SDIO; a TF card slot, USB-C for power and programming, USB 2.0 OTG on a
 4-pin header, MIPI-DSI and MIPI-CSI, two 2x20 headers. Variants: -DB (PCB
 antenna), -DB-M (headers fitted), -DB-U / -DB-UM (FPC antenna).
 
-Not yet followed through in this spec: it names an ESP32-C6 as the radio
-co-processor (sections 2, 4.2, the BOM). Those become the board's C5. The
-board's size, pinout and power input are on its wiki
-(docs.waveshare.com/ESP32-P4-WIFI6-DB), not read yet.
+The board design is in [hardware/box](../hardware/box) (source of truth:
+`hardware/box/tools/design.py`; the KiCad files are generated from it). Where
+it departs from this spec, the board wins; sections 2, 4.2, 6.5 and the BOM
+are not rewritten yet:
+- **Radio:** the module's ESP32-C5, not a C6 (no radio parts on our board).
+- **The module sits on two 1x20 female headers** (rows 17.78 mm apart), USB-C
+  to the back, its antenna over a keep-out at the plug end. It has parts on both
+  sides; its underside (the P4, the TF slot, the SPK connector) faces our board,
+  about 11.5 mm up, so our parts under it stay below 5 mm. USB-C and the TF slot
+  are reached through the back wall, the buttons from above. Our 5 V goes into
+  its VSYS; its own regulator makes the 3.3 V our logic runs on.
+- **Ethernet: a W5500 over SPI**, not LAN8720A over RMII. The module's header
+  doesn't carry the P4's RMII TXD0/TXD1 pins. An H1102NL transformer with
+  WIZnet's external-magnetics circuit, no magjack: the pairs go straight to
+  OBD 3/11/12/13.
+- **K-line to pins 7 and 8: two CPC1017N PhotoMOS relays** (60 V), not the
+  TMUX1208 (a 5.5 V switch). Pin 8's relay is gated by K8_EN AND NOT DOIP_ACT,
+  so it can't close while DoIP activation (an AO3401 high side, 510 Ω) puts
+  12 V on pin 8.
+- **I-Bus: TH3122** as specified. TxD through a 74AHCT1G125 (the TH3122
+  wants 0.75 VCC), RxD and SEN/STA down to 3.3 V through dividers.
+- **5 V:** an AP63205 buck, its EN on a divider for undervoltage cut-off
+  instead of the spec's comparator.
 
 ### 1.3 Non-goals
 

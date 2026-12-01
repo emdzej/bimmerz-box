@@ -1,0 +1,586 @@
+{
+ "C1": {
+  "1": "VBAT",
+  "2": "GND"
+ },
+ "C10": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "C11": {
+  "1": "5V",
+  "2": "GND"
+ },
+ "C12": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "C13": {
+  "1": "/TXCT",
+  "2": "GND"
+ },
+ "C14": {
+  "1": "/RXP",
+  "2": "/RDP"
+ },
+ "C15": {
+  "1": "/RXN",
+  "2": "/RDN"
+ },
+ "C16": {
+  "1": "/RXBIAS",
+  "2": "GND"
+ },
+ "C17": {
+  "1": "/BS",
+  "2": "GND"
+ },
+ "C18": {
+  "1": "/1V2O",
+  "2": "GND"
+ },
+ "C19": {
+  "1": "/TOCAP",
+  "2": "GND"
+ },
+ "C2": {
+  "1": "VBAT",
+  "2": "GND"
+ },
+ "C20": {
+  "1": "/3V3A",
+  "2": "GND"
+ },
+ "C21": {
+  "1": "/3V3A",
+  "2": "GND"
+ },
+ "C22": {
+  "1": "/3V3A",
+  "2": "GND"
+ },
+ "C23": {
+  "1": "/3V3A",
+  "2": "GND"
+ },
+ "C24": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "C25": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "C26": {
+  "1": "/XI",
+  "2": "GND"
+ },
+ "C27": {
+  "1": "/XO",
+  "2": "GND"
+ },
+ "C28": {
+  "1": "/ETH_RST",
+  "2": "GND"
+ },
+ "C29": {
+  "1": "/IBUS_VS",
+  "2": "GND"
+ },
+ "C3": {
+  "1": "/SW",
+  "2": "/BST"
+ },
+ "C30": {
+  "1": "/IBUS_VS",
+  "2": "GND"
+ },
+ "C31": {
+  "1": "/IB5V",
+  "2": "GND"
+ },
+ "C32": {
+  "1": "/IBUS_PIN",
+  "2": "GND"
+ },
+ "C33": {
+  "1": "/IBUS",
+  "2": "GND"
+ },
+ "C34": {
+  "1": "/IB5V",
+  "2": "GND"
+ },
+ "C35": {
+  "1": "5V",
+  "2": "GND"
+ },
+ "C4": {
+  "1": "5V",
+  "2": "GND"
+ },
+ "C5": {
+  "1": "/VBAT_SENSE",
+  "2": "GND"
+ },
+ "C6": {
+  "1": "/KBUS",
+  "2": "GND"
+ },
+ "C7": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "C8": {
+  "1": "VBAT",
+  "2": "GND"
+ },
+ "C9": {
+  "1": "3V3",
+  "2": "GND"
+ },
+ "D1": {
+  "1": "VBAT",
+  "2": "/VBAT_F"
+ },
+ "D2": {
+  "1": "VBAT",
+  "2": "GND"
+ },
+ "D3": {
+  "1": "VBAT",
+  "2": "/IBUS_12F"
+ },
+ "D4": {
+  "1": "/CANH_OBD",
+  "2": "/CANL_OBD",
+  "3": "GND"
+ },
+ "D5": {
+  "1": "/IBUS_VS",
+  "2": "VBAT"
+ },
+ "D6": {
+  "1": "GND",
+  "2": "/LED_PWR_A"
+ },
+ "D7": {
+  "1": "GND",
+  "2": "/LED_WIFI_A"
+ },
+ "D8": {
+  "1": "GND",
+  "2": "/LED_COMM_A"
+ },
+ "D9": {
+  "1": "GND",
+  "2": "/LED_FAULT_A"
+ },
+ "F1": {
+  "1": "/VBAT_IN",
+  "2": "/VBAT_F"
+ },
+ "F2": {
+  "1": "/IBUS_12V",
+  "2": "/IBUS_12F"
+ },
+ "FB1": {
+  "1": "3V3",
+  "2": "/3V3A"
+ },
+ "J1": {
+  "1": "unconnected-(J1-Pad1)",
+  "10": "unconnected-(J1-Pad10)",
+  "11": "/ETX_N",
+  "12": "/ERX_P",
+  "13": "/ERX_N",
+  "14": "/CANL_OBD",
+  "15": "/LLINE",
+  "16": "/VBAT_IN",
+  "2": "unconnected-(J1-Pad2)",
+  "3": "/ETX_P",
+  "4": "GND",
+  "5": "GND",
+  "6": "/CANH_OBD",
+  "7": "/K7",
+  "8": "/K8",
+  "9": "unconnected-(J1-Pad9)"
+ },
+ "J3": {
+  "1": "/IBUS",
+  "2": "GND",
+  "3": "/IBUS_12V"
+ },
+ "K1": {
+  "1": "/K7_LED",
+  "2": "GND",
+  "3": "/KBUS",
+  "4": "/K7"
+ },
+ "K2": {
+  "1": "/K8_LED",
+  "2": "GND",
+  "3": "/KBUS",
+  "4": "/K8"
+ },
+ "L1": {
+  "1": "/SW",
+  "2": "5V"
+ },
+ "L2": {
+  "1": "/CANH",
+  "2": "/CANL",
+  "3": "/CANL_OBD",
+  "4": "/CANH_OBD"
+ },
+ "L3": {
+  "1": "/IBUS_PIN",
+  "2": "/IBUS"
+ },
+ "Q1": {
+  "1": "/DOIP_G",
+  "2": "VBAT",
+  "3": "/DOIP_HV"
+ },
+ "Q2": {
+  "1": "/DOIP_ACT",
+  "2": "GND",
+  "3": "/DOIP_PD"
+ },
+ "Q3": {
+  "1": "/LLINE_DRV",
+  "2": "GND",
+  "3": "/LLINE_Q"
+ },
+ "R1": {
+  "1": "VBAT",
+  "2": "/EN_UV"
+ },
+ "R10": {
+  "1": "VBAT",
+  "2": "/DOIP_G"
+ },
+ "R11": {
+  "1": "/DOIP_G",
+  "2": "/DOIP_PD"
+ },
+ "R12": {
+  "1": "/DOIP_ACT",
+  "2": "GND"
+ },
+ "R13": {
+  "1": "/DOIP_HV",
+  "2": "/K8"
+ },
+ "R14": {
+  "1": "/LLINE_DRV",
+  "2": "GND"
+ },
+ "R15": {
+  "1": "/3V3A",
+  "2": "/TXP"
+ },
+ "R16": {
+  "1": "/3V3A",
+  "2": "/TXN"
+ },
+ "R17": {
+  "1": "/3V3A",
+  "2": "/TXCT"
+ },
+ "R18": {
+  "1": "/RXP",
+  "2": "/RXBIAS"
+ },
+ "R19": {
+  "1": "/RXN",
+  "2": "/RXBIAS"
+ },
+ "R2": {
+  "1": "/EN_UV",
+  "2": "GND"
+ },
+ "R20": {
+  "1": "/BS3",
+  "2": "/BS"
+ },
+ "R21": {
+  "1": "/BS4",
+  "2": "/BS"
+ },
+ "R22": {
+  "1": "/EXRES1",
+  "2": "GND"
+ },
+ "R23": {
+  "1": "/XI",
+  "2": "/XO"
+ },
+ "R24": {
+  "1": "3V3",
+  "2": "/ETH_RST"
+ },
+ "R25": {
+  "1": "/IB_RX5",
+  "2": "/IBUS_RX"
+ },
+ "R26": {
+  "1": "/IBUS_RX",
+  "2": "GND"
+ },
+ "R27": {
+  "1": "/IB_SEN5",
+  "2": "/IBUS_SEN"
+ },
+ "R28": {
+  "1": "/IBUS_SEN",
+  "2": "GND"
+ },
+ "R29": {
+  "1": "/IBUS_EN",
+  "2": "GND"
+ },
+ "R3": {
+  "1": "VBAT",
+  "2": "/VBAT_SENSE"
+ },
+ "R30": {
+  "1": "3V3",
+  "2": "/LED_PWR_A"
+ },
+ "R31": {
+  "1": "/LED_WIFI",
+  "2": "/LED_WIFI_A"
+ },
+ "R32": {
+  "1": "/LED_COMM",
+  "2": "/LED_COMM_A"
+ },
+ "R33": {
+  "1": "/LED_FAULT",
+  "2": "/LED_FAULT_A"
+ },
+ "R34": {
+  "1": "3V3",
+  "2": "/IBUS_TX"
+ },
+ "R35": {
+  "1": "/LLINE_Q",
+  "2": "/LLINE"
+ },
+ "R4": {
+  "1": "/VBAT_SENSE",
+  "2": "GND"
+ },
+ "R5": {
+  "1": "/KBUS",
+  "2": "VBAT"
+ },
+ "R6": {
+  "1": "/K7_EN",
+  "2": "/K7_LED"
+ },
+ "R7": {
+  "1": "/K8_DRV",
+  "2": "/K8_LED"
+ },
+ "R8": {
+  "1": "/K8_EN",
+  "2": "GND"
+ },
+ "R9": {
+  "1": "/K7_EN",
+  "2": "GND"
+ },
+ "SW1": {
+  "1": "/RUN",
+  "2": "GND"
+ },
+ "SW2": {
+  "1": "/MULTI",
+  "2": "GND"
+ },
+ "T1": {
+  "1": "/TXP",
+  "10": "/BS3",
+  "11": "/ERX_P",
+  "12": "unconnected-(T1-NC-Pad12)",
+  "13": "unconnected-(T1-NC-Pad13)",
+  "14": "/ETX_N",
+  "15": "/BS4",
+  "16": "/ETX_P",
+  "2": "/TXCT",
+  "3": "/TXN",
+  "4": "unconnected-(T1-NC-Pad4)",
+  "5": "unconnected-(T1-NC-Pad5)",
+  "6": "/RDP",
+  "7": "/RXBIAS",
+  "8": "/RDN",
+  "9": "/ERX_N"
+ },
+ "U1": {
+  "1": "5V",
+  "2": "/EN_UV",
+  "3": "VBAT",
+  "4": "GND",
+  "5": "/SW",
+  "6": "/BST"
+ },
+ "U10": {
+  "1": "/K8_EN",
+  "2": "/DOIP_N",
+  "3": "GND",
+  "4": "/K8_DRV",
+  "5": "3V3"
+ },
+ "U12": {
+  "1": "GND",
+  "2": "/IBUS_TX",
+  "3": "GND",
+  "4": "/IB_TX5",
+  "5": "/IB5V"
+ },
+ "U2": {
+  "1": "/CAN_TX",
+  "10": "/ETH_INT",
+  "11": "/ETH_CS",
+  "12": "/ETH_MISO",
+  "13": "GND",
+  "14": "/ETH_MOSI",
+  "15": "/ETH_SCLK",
+  "16": "unconnected-(U2-GPIO8-Pad16)",
+  "17": "unconnected-(U2-GPIO7-Pad17)",
+  "18": "GND",
+  "19": "unconnected-(U2-GPIO24-Pad19)",
+  "2": "/LED_COMM",
+  "20": "unconnected-(U2-GPIO25-Pad20)",
+  "21": "/KTX",
+  "22": "/KRX",
+  "23": "GND",
+  "24": "/K7_EN",
+  "25": "/K8_EN",
+  "26": "/DOIP_ACT",
+  "27": "/LLINE_DRV",
+  "28": "GND",
+  "29": "unconnected-(U2-GPIO26-Pad29)",
+  "3": "GND",
+  "30": "/RUN",
+  "31": "/CAN_RX",
+  "32": "/MULTI",
+  "33": "GND",
+  "34": "/LED_FAULT",
+  "35": "/VBAT_SENSE",
+  "36": "3V3",
+  "37": "unconnected-(U2-3V3_EN-Pad37)",
+  "38": "GND",
+  "39": "5V",
+  "4": "/LED_WIFI",
+  "40": "unconnected-(U2-VBUS-Pad40)",
+  "5": "/IBUS_SEN",
+  "6": "/IBUS_EN",
+  "7": "/IBUS_RX",
+  "8": "GND",
+  "9": "/IBUS_TX"
+ },
+ "U3": {
+  "1": "/KRX",
+  "2": "unconnected-(U3-LO-Pad2)",
+  "3": "3V3",
+  "4": "/KTX",
+  "5": "GND",
+  "6": "/KBUS",
+  "7": "VBAT",
+  "8": "unconnected-(U3-LI-Pad8)"
+ },
+ "U4": {
+  "1": "/CAN_TX",
+  "2": "GND",
+  "3": "5V",
+  "4": "/CAN_RX",
+  "5": "3V3",
+  "6": "/CANL",
+  "7": "/CANH",
+  "8": "GND"
+ },
+ "U5": {
+  "1": "/TXN",
+  "10": "/EXRES1",
+  "11": "/3V3A",
+  "12": "unconnected-(U5-NC-Pad12)",
+  "13": "unconnected-(U5-NC-Pad13)",
+  "14": "GND",
+  "15": "/3V3A",
+  "16": "GND",
+  "17": "/3V3A",
+  "18": "unconnected-(U5-VBG-Pad18)",
+  "19": "GND",
+  "2": "/TXP",
+  "20": "/TOCAP",
+  "21": "/3V3A",
+  "22": "/1V2O",
+  "23": "GND",
+  "24": "unconnected-(U5-SPDLED-Pad24)",
+  "25": "unconnected-(U5-LINKLED-Pad25)",
+  "26": "unconnected-(U5-DUPLED-Pad26)",
+  "27": "unconnected-(U5-ACTLED-Pad27)",
+  "28": "3V3",
+  "29": "GND",
+  "3": "GND",
+  "30": "/XI",
+  "31": "/XO",
+  "32": "/ETH_CS",
+  "33": "/ETH_SCLK",
+  "34": "/ETH_MISO",
+  "35": "/ETH_MOSI",
+  "36": "/ETH_INT",
+  "37": "/ETH_RST",
+  "38": "GND",
+  "39": "GND",
+  "4": "/3V3A",
+  "40": "GND",
+  "41": "GND",
+  "42": "GND",
+  "43": "unconnected-(U5-PMODE2-Pad43)",
+  "44": "unconnected-(U5-PMODE1-Pad44)",
+  "45": "unconnected-(U5-PMODE0-Pad45)",
+  "46": "unconnected-(U5-NC-Pad46)",
+  "47": "unconnected-(U5-NC-Pad47)",
+  "48": "GND",
+  "5": "/RXN",
+  "6": "/RXP",
+  "7": "unconnected-(U5-DNC-Pad7)",
+  "8": "/3V3A",
+  "9": "GND"
+ },
+ "U6": {
+  "1": "/IBUS_VS",
+  "10": "/IB_RX5",
+  "11": "/IB_TX5",
+  "12": "GND",
+  "13": "GND",
+  "14": "unconnected-(U6-RESET-Pad14)",
+  "15": "unconnected-(U6-SENSE-Pad15)",
+  "16": "/IB5V",
+  "2": "/IBUS_EN",
+  "3": "/IB5V",
+  "4": "GND",
+  "5": "GND",
+  "6": "/IBUS_PIN",
+  "7": "GND",
+  "8": "unconnected-(U6-SO-Pad8)",
+  "9": "/IB_SEN5"
+ },
+ "U9": {
+  "1": "unconnected-(U9-NC-Pad1)",
+  "2": "/DOIP_ACT",
+  "3": "GND",
+  "4": "/DOIP_N",
+  "5": "3V3"
+ },
+ "Y1": {
+  "1": "/XI",
+  "2": "GND",
+  "3": "/XO",
+  "4": "GND"
+ }
+}

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Autoroute the board with Freerouting (its CLI, ~/.local/share/freerouting). From hardware/box.
+# Freerouting is not deterministic, and when a pass can't finish a net at its class width it
+# reroutes the whole net at 0.15 mm ("Necked retry"); widen.py widens what it can after. Run until
+# the supply and the K-line are at least 0.3 mm (widen.py) and DRC passes. A ground pour island
+# that reaches a pad on one layer only (starved thermal) is reported, not retried: stitch it with
+# tools/stitch.py x,y.
+set -e
+KP=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+FR=${FREEROUTING:-$HOME/.local/share/freerouting/freerouting-cli}
+for i in $(seq 1 ${TRIES:-10}); do
+  $KP tools/route.py export
+  # 30 um more clearance for the router than DRC checks: Freerouting lands 45-degree
+  # segments a few um inside its rule, and where two classes meet it takes the smaller
+  python3 -c "import re; p = '/tmp/box.dsn'; s = open(p).read(); open(p, 'w').write(re.sub(r'\(clearance (\d+)\)', lambda m: '(clearance %d)' % (int(m.group(1)) + 30), s))"
+  nice -n 10 "$FR" -de /tmp/box.dsn -do /tmp/box.ses -mp ${PASSES:-30} -mt 2 -l en > /tmp/box-fr.log 2>&1
+  $KP tools/route.py import
+  if ! $KP tools/widen.py; then echo "try $i: supply or K-line left thin, again"; continue; fi
+  $K pcb drc --schematic-parity --format json -o /tmp/box-drc.json box.kicad_pcb > /dev/null
+  if python3 -c "import json, sys; d = json.load(open('/tmp/box-drc.json')); e = [v for v in d['violations'] if v['severity'] == 'error' and v['type'] != 'starved_thermal']; [print('starved thermal (tools/stitch.py):', [i['description'] for i in v['items']]) for v in d['violations'] if v['type'] == 'starved_thermal']; sys.exit(bool(e or d['unconnected_items'] or d['schematic_parity']))"; then
+    echo "try $i: routed, DRC clean"; exit 0
+  fi
+  echo "try $i: DRC not clean, again"
+done
+echo "no clean route in ${TRIES:-10} tries"; exit 1
