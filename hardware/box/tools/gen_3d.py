@@ -100,11 +100,18 @@ p += [box(x - 0.4, -MH/2 + 4.52 + i * 2.54 - 0.4, Z + 1.6, x + 0.4, -MH/2 + 4.52
       for i in range(20) for x in (-row, row)]
 write("Waveshare_ESP32-P4-WIFI6-DB", p)
 
-# ---- H1102NL: 7.1 x 12.9 mm body, 5.7 mm high (Pulse), gull wings along x as the footprint
-p = [box(-3.55, -6.45, 0.2, 3.55, 6.45, 5.7, BLACK)] + [
-     box(sx * 3.55, -4.445 + i * 1.27 - 0.22, 0, sx * 4.7, -4.445 + i * 1.27 + 0.22, 0.6, METAL, 0.8)
-     for i in range(8) for sx in (-1, 1)]
-write("H1102NL", p)
+# ---- W5500 Lite on two 1x6 8.5 mm female headers (origin: its centre, the jack's opening at -y):
+# 23 x 25 mm, 1.6 mm board on the male pins' 2.5 mm collar, the HR961160C jack on top (16.1 wide,
+# about 13.5 high, past the -y edge by 2 mm)
+WW, WH, WZ = 23.0, 25.0, 11.0
+wr = 20.32 / 2
+p = [box(x - 1.27, -WH/2 + 6.5 - 1.27, 0, x + 1.27, -WH/2 + 6.5 + 5 * 2.54 + 1.27, 8.5, BLACK) for x in (-wr, wr)]
+p += [box(x - 0.32, -WH/2 + 6.5 - 1.27, 8.5, x + 0.32, -WH/2 + 6.5 + 5 * 2.54 + 1.27, WZ, BLACK) for x in (-wr, wr)]
+p += [box(-WW/2, -WH/2, WZ, WW/2, WH/2, WZ + 1.6, BLUE),
+      box(-8.05, -WH/2 - 2.0, WZ + 1.6, 8.05, -WH/2 + 15.0, WZ + 1.6 + 13.5, METAL, 0.8),
+      box(-6.0, -WH/2 - 2.05, WZ + 4.0, 6.0, -WH/2 + 4.0, WZ + 12.0, BLACK),   # its opening
+      box(-3.5, 4.0, WZ + 1.6, 3.5, 11.0, WZ + 2.6, BLACK)]                   # the W5500
+write("W5500_Lite", p)
 
 # ---- WE-SL2 common-mode choke (744232102): 6.7 x 4.0 mm, 3.5 mm high; terminals at the ends
 p = [box(-3.0, -2.0, 0.1, 3.0, 2.0, 3.5, (0.25, 0.22, 0.2)),

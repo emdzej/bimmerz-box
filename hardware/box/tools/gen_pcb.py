@@ -10,10 +10,10 @@ import os, sys
 import pcbnew
 sys.path.insert(0, os.path.dirname(__file__))
 import json
-from design import PARTS, BOARD, ANTENNA_KEEPOUT
+from design import LAYERS, PARTS, BOARD, ANTENNA_KEEPOUT
 PAD_NETS = json.load(open("tools/pad-nets.json"))  # check_sch.py: the schematic's netlist, its names
 MODELS = {  # our own models (gen_3d.py) where KiCad has none
-    "J1": "COMTECH_C-OBD-II-16M", "U2": "Waveshare_ESP32-P4-WIFI6-DB", "F1": "Fuse_1812_MF-MSMF", "F2": "Fuse_1812_MF-MSMF", "T1": "H1102NL", "L2": "L_WE-SL2"}
+    "J1": "COMTECH_C-OBD-II-16M", "U2": "Waveshare_ESP32-P4-WIFI6-DB", "F1": "Fuse_1812_MF-MSMF", "F2": "Fuse_1812_MF-MSMF", "J4": "W5500_Lite", "L2": "L_WE-SL2"}
 
 KFP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
 OX, OY = 100.0, 100.0  # board coordinates → page (KiCad likes positive)
@@ -22,7 +22,7 @@ mm = pcbnew.FromMM
 def pt(x, y): return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
 
 board = pcbnew.BOARD()
-board.SetCopperLayerCount(4)
+board.SetCopperLayerCount(LAYERS)
 
 nets = {}
 def net(name):
@@ -69,8 +69,8 @@ seg((x0 + r, y0), (x1 - r, y0)); seg((x1, y0 + r), (x1, y1)); seg((x1, y1), (x0,
 arc(None, (x1 - r, y0), (x1 - k, y0 + k), (x1, y0 + r))
 arc(None, (x0, y0 + r), (x0 + k, y0 + k), (x0 + r, y0))
 
-# ground on both layers, filled after routing (route.sh)
-for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+# ground on every layer, filled after routing (route.sh)
+for layer in ((pcbnew.F_Cu, pcbnew.B_Cu) if LAYERS == 2 else (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer); z.SetNet(net("GND")); z.SetLocalClearance(mm(0.3)); z.SetMinThickness(mm(0.25))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetThermalReliefGap(mm(0.4)); z.SetThermalReliefSpokeWidth(mm(0.5))
@@ -95,14 +95,15 @@ def text(s, x, y, layer, size=1.0, angle=0):
     board.Add(t); texts.append(t)
 text("///B Bimmerz Box", 14.0, -62.0, pcbnew.B_SilkS, 1.0)
 text("bimmerz.app", 14.0, -64.0, pcbnew.B_SilkS, 0.8)
-text("1 bus 2 GND 3 +12V", 14.0, -66.0, pcbnew.B_SilkS, 0.8)  # J3, the I-Bus connector
+text("1 bus 2 GND 3 +12V", -12.0, -38.5, pcbnew.B_SilkS, 0.8)  # J3, the I-Bus connector
 
 # In1 is a ground plane: no tracks there, so the router leaves it whole (vias go through)
-k = pcbnew.ZONE(board); k.SetIsRuleArea(True); ls = pcbnew.LSET(); ls.AddLayer(pcbnew.In1_Cu); k.SetLayerSet(ls)
-k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(False); k.SetDoNotAllowZoneFills(False); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False)
-o = k.Outline(); o.NewOutline()
-for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(pt(*p))
-board.Add(k)
+if LAYERS == 4:
+  k = pcbnew.ZONE(board); k.SetIsRuleArea(True); ls = pcbnew.LSET(); ls.AddLayer(pcbnew.In1_Cu); k.SetLayerSet(ls)
+  k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(False); k.SetDoNotAllowZoneFills(False); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False)
+  o = k.Outline(); o.NewOutline()
+  for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(pt(*p))
+  board.Add(k)
 
 # no copper under the module's antenna (its overhang past the board's front end): every layer
 k = pcbnew.ZONE(board); k.SetIsRuleArea(True); k.SetLayerSet(pcbnew.LSET.AllCuMask())

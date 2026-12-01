@@ -165,9 +165,8 @@ BLOCKS = [
      1, 4, ["Q1", "R10", "R11", "Q2", "R12", "R13", "Q3", "R14", "R35"]),
     ("CAN", "TJA1051T/3 (S low: always on), L2 common-mode choke, D4 NUP2105L, to OBD 6/14 (no termination)",
      1, 5, ["U4", "L2", "D4", "C11", "C12"]),
-    ("Ethernet (DoIP)", "W5500 on SPI, H1102NL to OBD 3/11/12/13, as WIZnet's W5500-Ref-ExternalMag",
-     2, 6, ["U5", "T1", "R15", "R16", "R17", "C13", "C14", "C15", "R18", "R19", "C16", "R20", "R21", "C17", "R22", "C18", "C19",
-            "FB1", "C20", "C21", "C22", "C23", "C24", "C25", "Y1", "C26", "C27", "R23", "R24", "C28"]),
+    ("Ethernet (DoIP), optional", "a W5500 Lite module (RJ45 with magnetics) in two 1x6 sockets; J5 to its jack over an RJ45 pigtail",
+     2, 3, ["J4", "C13", "R24", "C28", "J5"]),
     ("I-Bus", "TH3122 as Melexis' application circuit; TxD through U12 (5 V, TTL input), RxD and SEN/STA through 10k/20k",
      1, 5, ["U6", "D5", "C29", "C30", "C31", "C32", "L3", "C33", "U12", "C34", "R25", "R26", "R27", "R28", "R29", "R34", "J3", "F2", "D3"]),
 ]

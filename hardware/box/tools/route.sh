@@ -9,16 +9,20 @@ set -e
 KP=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 FR=${FREEROUTING:-$HOME/.local/share/freerouting/freerouting-cli}
+LAYERS=$(python3 -c "import sys; sys.path.insert(0, 'tools'); from design import LAYERS; print(LAYERS)")
 for i in $(seq 1 ${TRIES:-10}); do
+  [ "$LAYERS" = 4 ] && $KP tools/gndfanout.py 2>/dev/null | grep "GND fan-out"
   $KP tools/route.py export
   # 30 um more clearance for the router than DRC checks: Freerouting lands 45-degree
   # segments a few um inside its rule, and where two classes meet it takes the smaller
   python3 -c "import re; p = '/tmp/box.dsn'; s = open(p).read(); open(p, 'w').write(re.sub(r'\(clearance (\d+)\)', lambda m: '(clearance %d)' % (int(m.group(1)) + 30), s))"
-  nice -n 10 "$FR" -de /tmp/box.dsn -do /tmp/box.ses -mp ${PASSES:-30} -mt 2 -l en > /tmp/box-fr.log 2>&1
+  nice -n 10 "$FR" -de /tmp/box.dsn -do /tmp/box.ses -mp ${PASSES:-30} -mt ${THREADS:-2} -l en > /tmp/box-fr.log 2>&1
   $KP tools/route.py import
+  [ "$LAYERS" = 4 ] && $KP tools/gndfanout.py 2>/dev/null | grep "GND fan-out"
   if ! $KP tools/widen.py; then echo "try $i: supply or K-line left thin, again"; continue; fi
   $K pcb drc --schematic-parity --format json -o /tmp/box-drc.json box.kicad_pcb > /dev/null
   if python3 -c "import json, sys; d = json.load(open('/tmp/box-drc.json')); e = [v for v in d['violations'] if v['severity'] == 'error' and v['type'] != 'starved_thermal']; [print('starved thermal (tools/stitch.py):', [i['description'] for i in v['items']]) for v in d['violations'] if v['type'] == 'starved_thermal']; sys.exit(bool(e or d['unconnected_items'] or d['schematic_parity']))"; then
+    [ "$LAYERS" = 2 ] && $KP tools/autostitch.py box.kicad_pcb 2>/dev/null | grep "GND vias now"
     echo "try $i: routed, DRC clean"; exit 0
   fi
   echo "try $i: DRC not clean, again"

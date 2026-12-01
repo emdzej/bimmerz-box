@@ -1,13 +1,14 @@
 # Bimmerz Box board
 
-*Draft, not built. State 2026-12-01: schematic done (ERC 0 errors, its netlist
-matches design.py) and reviewed at circuit level; parts placed (DRC: 0 errors
-besides the open connections, 0 parity issues). **Not routed yet**: Freerouting
-doesn't finish this board so far, so there are no Gerbers.*
+*Draft, not built. State 2026-12-01: ERC 0 errors; routed on 2 layers, DRC 0 errors,
+0 unconnected, 0 parity issues (2 warnings: J1's and J3's footprints differ from the
+library, their edge silk removed). 179 GND vias (stitching between the pours, autostitch.py);
+the buck's, its caps' and the TVS's GND pads poured solid. Circuit and placement reviewed;
+the routed board not yet.*
 
 The car side of the Bimmerz Box: a carrier for the Waveshare
 [ESP32-P4-WIFI6-DB](https://docs.waveshare.com/ESP32-P4-WIFI6-DB) with the OBD-II
-plug, the K-line, CAN, DoIP Ethernet and the I-Bus. 41.3 x 85.25 mm, 4 layers. The spec is
+plug, the K-line, CAN, DoIP Ethernet (a plug-in module) and the I-Bus. 57.3 x 85.25 mm, 2 layers. The spec is
 [docs/hardware.md](../../docs/hardware.md); where the board departs from it, the
 board wins (listed there under 1.2).
 
@@ -48,15 +49,22 @@ the KiCad files by hand, or the next run overwrites them.
   the pin sits at 12 V in some car).
 - **CAN**: U4 TJA1051T/3 (S tied low: always on), L2 744232102 common-mode
   choke, D4 NUP2105L, to OBD 6/14. No termination (the car's gateway has it).
-- **Ethernet (DoIP)**: U5 W5500 on SPI. The P4's RMII TXD0/TXD1 are on
-  GPIO34/35 or 41/42, and none of them reach the module's headers. T1 H1102NL
-  transformer to OBD 3/11/12/13, as WIZnet's W5500 external-magnetics
-  reference: 49.9 Ω TX terminations to 3V3A, TX centre tap through 10 Ω with
-  22 nF; RX through 6.8 nF, 82 Ω to RXBIAS with 10 nF; Bob Smith 75 Ω to
-  4.7 nF 2 kV. EXRES1 12.4k 1%, 1V2O 10 nF, TOCAP 4.7 µF, 25 MHz crystal with
-  18 pF and 1 MΩ, FB1 120 Ω from 3V3 to 3V3A, RSTn on a 10k/1 µF power-on delay.
-  PMODE open: all modes advertised. The reserved pins
-  (23, 38–42) are tied to GND, as the datasheet asks.
+- **Ethernet (DoIP), optional**: a plug-in W5500 Lite module (J4: WIZnet W5500,
+  HanRun HR961160C RJ45 with the magnetics inside, 23 x 25 mm, 3.3 V) on two
+  1x6 female headers, its jack opening at the back wall beside the P4's USB-C.
+  It uses SPI because the P4's RMII TXD0/TXD1 (GPIO34/35 or 41/42) don't reach
+  the P4 module's headers. Pins, seen from above with the jack's opening away
+  from you: left row GND, GND, MOSI, SCLK, CS, INT; right row GND, 3V3, 3V3, NC,
+  RST, MISO, both counted from the jack end. RST is on R24/C28 (10k/1 µF),
+  C13 10 µF on 3V3 at the socket. The car side: OBD 3/11 (TX) and 12/13 (RX)
+  run to J5, a 1x4 header, and a short RJ45 pigtail goes from there into the
+  module's jack. There are no magnetics on our board; the jack has them.
+  Everything else works with the sockets empty (bom.csv's Fit column marks the
+  optional parts). DoIP activation (Q1, Q2, R10, R11, R13) only makes sense with
+  the module and is a second optional group. R12 stays fitted, because it also
+  holds the K-line relay interlock's DOIP_ACT input low. The firmware has to cope
+  with a missing module: probe the W5500 over SPI at start, and pull ETH_INT up
+  internally so it doesn't float.
 - **I-Bus**: U6 TH3122 (Melexis' application circuit: VS from VBAT through D5 1N4148W, 10 µF + 47 nF;
   VCC 10 µF, bus 33 µH + 82 pF, 100 pF). Its 5 V outputs RxD and SEN/STA
   reach the P4 through 10k/20k dividers. TxD is driven through U12
@@ -108,23 +116,29 @@ on TXD would hold CAN dominant until the TJA1051's time-out).
 
 ```sh
 python3 tools/gen_lib.py         # lib/: navx symbols, the module socket footprint
-python3 tools/gen_3d.py          # lib/navx.3dshapes: module, H1102NL, WE-SL2 (VRML)
+python3 tools/gen_3d.py          # lib/navx.3dshapes: P4 module, W5500 Lite, WE-SL2 (VRML)
 python3 tools/gen_sch.py         # box.kicad_sch: blocks laid out, a label per pin
 python3 tools/check_sch.py       # its netlist against design.py → tools/pad-nets.json
 KP=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 $KP tools/gen_pcb.py             # box.kicad_pcb: placement, outline, pours, keep-outs
 tools/route.sh                   # Freerouting CLI, then widen.py, pours filled; tries until
-                                 # DRC is clean (TRIES). In1 goes out as a GND plane.
+                                 # DRC is clean (TRIES); on 2 layers then autostitch.py
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 $K sch erc box.kicad_sch
 $K pcb drc box.kicad_pcb --schematic-parity
 python3 tools/gen_bom.py         # bom.csv
+sh tools/render.sh               # renders/: top, bottom, iso, front, schematic.pdf
+$KP tools/print_pdf.py           # print/: the board at 1:1 for laying parts on
+$K pcb export gerbers box.kicad_pcb -o fab/gerbers/ --subtract-soldermask --check-zones \
+   -l F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts
+$K pcb export drill box.kicad_pcb -o fab/gerbers/ --format excellon --excellon-separate-th \
+   --generate-map --map-format gerberx2   # then zip fab/gerbers → fab/box-gerbers.zip
 ```
 
-Layers: F.Cu signals, In1 a solid GND plane (no tracks), In2 and B.Cu signals,
-GND poured on all four. The supply is routed 0.4 mm (VBAT_IN, VBAT_F, VBAT, 5V,
-SW, IBUS_12V/12F); GND is a plane net, 0.25 mm stubs to its vias (the W5500's
-0.5 mm pitch takes nothing wider); the bus lines and 3V3/3V3A 0.3 mm; the rest 0.25 mm.
+Layers: 2 since the Ethernet went onto a module (design.py's LAYERS; at 4, In1 becomes a GND
+plane and gndfanout.py drops a via from every SMD GND pad to it), GND poured on both.
+The supply is routed 0.4 mm (VBAT_IN, VBAT_F, VBAT, 5V, SW, IBUS_12V/12F); GND,
+the bus lines and 3V3 0.3 mm; the rest 0.25 mm.
 
 ## To check before ordering
 
@@ -137,8 +151,10 @@ SW, IBUS_12V/12F); GND is a plane net, 0.25 mm stubs to its vias (the W5500's
   TxD/SEN/STA V_IH 0.75·VCC, Figure 8's application circuit). One deviation: VS has
   10 µF + 47 nF where Figure 8 shows 100 µF; decide whether a 100 µF electrolytic
   is worth the room.
-- The Ethernet pairs aren't impedance-matched or length-matched. Across a few cm
-  that should be fine at 100 Mbit, but check it.
+- The OBD Ethernet pairs to J5 (about 55 mm, line side, no magnetics on the board):
+  each pair side by side on one layer, clear of the buck's SW node.
+- J4's right row (GND 3V3 3V3 NC RST MISO) comes from the module's drawing only;
+  the photo shows the left row's silk. Check it on the module in hand.
 - The module's underside heights (TF slot, SPK connector) on a real board, against the
   5 mm rule above; and that a card goes in and out with the module seated.
 - The OBD plug's mating face and the antenna end: the housing has to be

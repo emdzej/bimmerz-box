@@ -39,10 +39,12 @@ are not rewritten yet:
   about 11.5 mm up, so our parts under it stay below 5 mm. USB-C and the TF slot
   are reached through the back wall, the buttons from above. Our 5 V goes into
   its VSYS; its own regulator makes the 3.3 V our logic runs on.
-- **Ethernet: a W5500 over SPI**, not LAN8720A over RMII. The module's header
-  doesn't carry the P4's RMII TXD0/TXD1 pins. An H1102NL transformer with
-  WIZnet's external-magnetics circuit, no magjack: the pairs go straight to
-  OBD 3/11/12/13.
+- **Ethernet: an optional plug-in W5500 Lite module over SPI**, not LAN8720A
+  over RMII (the P4 module's header doesn't carry the RMII TXD0/TXD1 pins). Its
+  RJ45 (magnetics inside) opens on the back wall; a short RJ45 pigtail takes
+  its pairs to a 4-pin header wired to OBD 3/11/12/13. The Box works without it.
+- **Outline and layers:** 57 x 85 mm (wider on the left for the W5500 module),
+  2 layers.
 - **K-line to pins 7 and 8: two CPC1017N PhotoMOS relays** (60 V), not the
   TMUX1208 (a 5.5 V switch). Pin 8's relay is gated by K8_EN AND NOT DOIP_ACT,
   so it can't close while DoIP activation (an AO3401 high side, 510 Ω) puts

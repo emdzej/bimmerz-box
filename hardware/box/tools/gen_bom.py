@@ -27,16 +27,24 @@ SPEC = {
     "K2": ("PhotoMOS 60 V, SOP-4", "IXYS CPC1017NTR"),
     "U4": ("CAN transceiver, 3.3 V I/O, SOIC-8", "NXP TJA1051T/3"),
     "L2": ("CAN common-mode choke", "Wurth 744232102"),
-    "U5": ("Ethernet controller, LQFP-48", "WIZnet W5500"),
-    "T1": ("10/100 transformer, 1:1 with centre taps, SO-16", "Pulse H1102NLT"),
-    "C17": ("4.7 nF 2 kV, 1808", ""),
-    "Y1": ("25 MHz, 18 pF load, 3225", ""),
+    "J4": ("W5500 Ethernet module, 23 x 25 mm, 2x 1x6 pins, RJ45 with magnetics, 3.3 V", "W5500 Lite (HanRun HR961160C jack)"),
+    "J5": ("1x4 pin header, 2.54 mm", "for a short RJ45 pigtail into J4's jack: 1/2 OBD 3/11 (TX), 3/4 OBD 12/13 (RX)"),
     "U6": ("I-Bus transceiver, SOIC-16W", "Melexis TH3122.4 KDF"),
     "L3": ("33 uH, 1210", ""),
     "J3": ("JST-PH 3-pin, side entry", "JST S3B-PH-K-S"),
     "SW1": ("tact switch, SMD", "C&K PTS810"),
     "SW2": ("tact switch, SMD", "C&K PTS810"),
 }
+# Ethernet is optional, a plug-in W5500 Lite module: a board without it works (CAN, K-line,
+# I-Bus), the firmware finds no W5500 and goes on. DoIP activation only makes sense with it. R12 stays: it also holds the K2
+# interlock's DOIP_ACT input low.
+ETH = {"J4", "J5", "C13", "R24", "C28"}
+DOIP = {"Q1", "Q2", "R10", "R11", "R13"}
+def fit(ref):
+    if ref in ETH: return "optional: Ethernet"
+    if ref in DOIP: return "optional: with Ethernet (DoIP activation)"
+    return "always"
+
 def spec(ref, value):
     if ref in SPEC: return SPEC[ref]
     if ref.startswith("C"):
@@ -54,15 +62,17 @@ def pkg(fp):
 rows = {}
 for ref, _, value, fp, _, _ in PARTS:
     rating, mpn = spec(ref, value)
-    key = (value.split(" (")[0].replace(" 1210", ""), pkg(fp), rating, mpn)
+    key = (fit(ref), value.split(" (")[0].replace(" 1210", ""), pkg(fp), rating, mpn)
     rows.setdefault(key, []).append(ref)
 order = lambda r: (r[0].rstrip("0123456789"), int(r[0][len(r[0].rstrip("0123456789")):] or 0))
 with open("bom.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["Qty", "References", "Value", "Package", "Rating / kind", "Part (or equivalent)"])
-    for key, refs in sorted(rows.items(), key=lambda kv: order(sorted(kv[1], key=lambda r: order([r]))[:1])):
+    w.writerow(["Fit", "Qty", "References", "Value", "Package", "Rating / kind", "Part (or equivalent)"])
+    grp = {"always": 0, "optional: Ethernet": 1, "optional: with Ethernet (DoIP activation)": 2}
+    for key, refs in sorted(rows.items(), key=lambda kv: (grp[kv[0][0]], order(sorted(kv[1], key=lambda r: order([r]))[:1]))):
         refs = sorted(refs, key=lambda r: order([r]))
-        w.writerow([len(refs), " ".join(refs), *key])
+        w.writerow([key[0], len(refs), " ".join(refs), *key[1:]])
     # not on the board as parts: the module's sockets (its pins go in, it comes off)
-    w.writerow([2, "(U2)", "1x20 female header", "2.54 mm, THT", "8.5 mm tall", ""])
+    w.writerow(["always", 2, "(U2)", "1x20 female header", "2.54 mm, THT", "8.5 mm tall", ""])
+    w.writerow(["optional: Ethernet", 2, "(J4)", "1x6 female header", "2.54 mm, THT", "8.5 mm tall", ""])
 print("bom.csv:", sum(len(v) for v in rows.values()), "parts,", len(rows), "lines")

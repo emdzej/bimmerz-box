@@ -13,8 +13,9 @@ around it the car side:
 - DoIP activation: Q1 AO3401 high side, gate from Q2, 510 Ω to OBD pin 8.
 - L-line: Q3 2N7002 pulls OBD pin 15 low.
 - CAN: TJA1051T/3, L2 common-mode choke, D4 NUP2105L, to OBD 6/14. S tied low (always on).
-- Ethernet (DoIP): W5500 on SPI (the P4's RMII pins TXD0/TXD1 are GPIO34/35 or 41/42, none on
-  the module's headers), H1102NL transformer to OBD 3/11/12/13, as WIZnet's W5500-Ref-ExternalMag.
+- Ethernet (DoIP), optional: a W5500 Lite module on SPI (the P4's RMII pins TXD0/TXD1 are GPIO34/35
+  or 41/42, none on the module's headers) in two 1x6 sockets, its RJ45 (magnetics inside) at the
+  back wall; J5 brings OBD 3/11/12/13 to a short RJ45 pigtail into that jack.
 - I-Bus: TH3122 (Melexis' application circuit), TxD through U12 74AHCT1G125 (its input reads
   3.3 V; the TH3122 wants 0.75·VCC), RxD and SEN/STA through dividers; to J3, a 3-pin JST-PH
   (bus, GND, +12 V in through F2/D3).
@@ -32,7 +33,8 @@ LED = "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOT235 = "Package_TO_SOT_SMD:SOT-23-5"
 
-BOARD = (-6.65, -83.0, 34.65, 2.25)  # x0, y0, x1, y1
+LAYERS = 2  # 2 since the W5500 went onto a module; 4 (In1 a GND plane) if it won't route
+BOARD = (-22.65, -83.0, 34.65, 2.25)  # x0, y0, x1, y1; 16 mm wider on the left for the W5500 Lite
 # the module: centre at (14, -47), USB-C end at the back (y -82), the antenna end toward the plug
 # (its overhang ends at y -6.1): no copper under the antenna
 MODULE = (14.0, -47.0)
@@ -119,45 +121,17 @@ PARTS = [
     ("C11", *c("100nF"), {"1": "5V", "2": "GND"}, (17.5, -16.8, 0, "B")),
     ("C12", *c("100nF"), {"1": "3V3", "2": "GND"}, (17.5, -19.6, 0, "B")),
 
-    # ---- Ethernet: W5500 and the H1102NL to OBD 3/11/12/13 (WIZnet W5500-Ref-ExternalMag)
-    ("U5", "Interface_Ethernet:W5500", "W5500", "Package_QFP:LQFP-48_7x7mm_P0.5mm",
-     {"1": "TXN", "2": "TXP", "3": "GND", "4": "3V3A", "5": "RXN", "6": "RXP", "8": "3V3A", "9": "GND", "10": "EXRES1",
-      "11": "3V3A", "14": "GND", "15": "3V3A", "16": "GND", "17": "3V3A", "19": "GND", "20": "TOCAP", "21": "3V3A",
-      "22": "1V2O", "28": "3V3", "29": "GND", "30": "XI", "31": "XO", "32": "ETH_CS", "33": "ETH_SCLK", "34": "ETH_MISO",
-      "35": "ETH_MOSI", "36": "ETH_INT", "37": "ETH_RST", "48": "GND",
-      "23": "GND", "38": "GND", "39": "GND", "40": "GND", "41": "GND", "42": "GND"}, (14.0, -38.0, 180, "B")),
-    ("T1", "navx:H1102NL", "H1102NL", "Transformer_SMD:Transformer_Ethernet_CNDtek_H1102N",
-     {"1": "TXP", "2": "TXCT", "3": "TXN", "6": "RDP", "7": "RXBIAS", "8": "RDN", "9": "ERX_N", "10": "BS3",
-      "11": "ERX_P", "14": "ETX_N", "15": "BS4", "16": "ETX_P"}, (-0.4, -12.5, 180, "B")),
-    ("R15", *r("49.9 1%"), {"1": "3V3A", "2": "TXP"}, (-5.0, -31.0, 90, "B")),
-    ("R16", *r("49.9 1%"), {"1": "3V3A", "2": "TXN"}, (-2.8, -31.0, 90, "B")),
-    ("R17", *r("10"), {"1": "3V3A", "2": "TXCT"}, (-0.6, -31.0, 90, "B")),
-    ("C13", *c("22nF"), {"1": "TXCT", "2": "GND"}, (1.6, -31.0, 90, "B")),
-    ("C14", *c("6.8nF"), {"1": "RXP", "2": "RDP"}, (-5.0, -35.4, 90, "B")),
-    ("C15", *c("6.8nF"), {"1": "RXN", "2": "RDN"}, (-2.8, -35.4, 90, "B")),
-    ("R18", *r("82 1%"), {"1": "RXP", "2": "RXBIAS"}, (-0.6, -35.4, 90, "B")),
-    ("R19", *r("82 1%"), {"1": "RXN", "2": "RXBIAS"}, (1.6, -35.4, 90, "B")),
-    ("C16", *c("10nF"), {"1": "RXBIAS", "2": "GND"}, (-5.0, -39.8, 90, "B")),
-    ("R20", *r("75 1%"), {"1": "BS3", "2": "BS"}, (-4.9, -22.9, 90, "B")),
-    ("R21", *r("75 1%"), {"1": "BS4", "2": "BS"}, (-2.6, -22.9, 90, "B")),
-    ("C17", "Device:C", "4.7nF 2kV", "Capacitor_SMD:C_1808_4520Metric", {"1": "BS", "2": "GND"}, (-0.8, -26.5, 0, "B")),
-    ("R22", *r("12.4k 1%"), {"1": "EXRES1", "2": "GND"}, (7.7, -42.2, 90, "B")),
-    ("C18", *c("10nF"), {"1": "1V2O", "2": "GND"}, (14.2, -46.2, 90, "B")),
-    ("C19", *c("4.7uF"), {"1": "TOCAP", "2": "GND"}, (12.0, -46.2, 90, "B")),
-    ("FB1", "Device:FerriteBead", "120R@100MHz 0603", "Inductor_SMD:L_0603_1608Metric", {"1": "3V3", "2": "3V3A"}, (9.5, -30.6, 0, "B")),
-    ("C20", *c("10uF"), {"1": "3V3A", "2": "GND"}, (13.4, -30.6, 0, "B")),
-    ("C21", *c("100nF"), {"1": "3V3A", "2": "GND"}, (7.7, -34.4, 90, "B")),
-    ("C22", *c("100nF"), {"1": "3V3A", "2": "GND"}, (7.7, -38.2, 90, "B")),
-    ("C23", *c("100nF"), {"1": "3V3A", "2": "GND"}, (20.3, -34.4, 90, "B")),
-    ("C24", *c("100nF"), {"1": "3V3", "2": "GND"}, (20.3, -38.2, 90, "B")),
-    ("C25", *c("10uF"), {"1": "3V3", "2": "GND"}, (17.6, -30.6, 0, "B")),
-    ("Y1", "Device:Crystal_GND24", "25MHz 20ppm 18pF", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
-     {"1": "XI", "2": "GND", "3": "XO", "4": "GND"}, (18.1, -46.6, 0, "B")),
-    ("C26", *c("18pF"), {"1": "XI", "2": "GND"}, (15.9, -51.0, 90, "B")),
-    ("C27", *c("18pF"), {"1": "XO", "2": "GND"}, (20.1, -51.0, 90, "B")),
-    ("R23", *r("1M"), {"1": "XI", "2": "XO"}, (18.0, -54.1, 0, "B")),
-    ("R24", *r("10k"), {"1": "3V3", "2": "ETH_RST"}, (20.3, -42.2, 90, "B")),
-    ("C28", *c("1uF"), {"1": "ETH_RST", "2": "GND"}, (9.9, -46.2, 90, "B")),
+    # ---- Ethernet (optional): a W5500 Lite module (W5500, HanRun HR961160C jack with the magnetics
+    # inside) on two 1x6 female headers, its jack opening at the back wall. Its pairs come back from
+    # the jack over a short RJ45 pigtail to J5, wired to OBD 3/11/12/13. 3.3 V only.
+    ("J4", "navx:W5500_Lite", "W5500 Lite", "navx:W5500_Lite_Socket",
+     {"1": "GND", "2": "GND", "3": "ETH_MOSI", "4": "ETH_SCLK", "5": "ETH_CS", "6": "ETH_INT",
+      "7": "GND", "8": "3V3", "9": "3V3", "11": "ETH_RST", "12": "ETH_MISO"}, (-10.65, -70.0, 0, "F")),
+    ("C13", *c("10uF"), {"1": "3V3", "2": "GND"}, (-0.5, -60.0, 90, "B")),
+    ("R24", *r("10k"), {"1": "3V3", "2": "ETH_RST"}, (-3.0, -60.0, 90, "B")),
+    ("C28", *c("1uF"), {"1": "ETH_RST", "2": "GND"}, (-5.4, -60.0, 90, "B")),
+    ("J5", "Connector_Generic:Conn_01x04", "ENET pigtail", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+     {"1": "ETX_P", "2": "ETX_N", "3": "ERX_P", "4": "ERX_N"}, (-20.0, -53.0, 90, "F")),  # 3/11 TX, 12/13 RX
 
     # ---- I-Bus: TH3122 as Melexis' application circuit, to J3
     ("U6", "navx:TH3122", "TH3122.4 KDF", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
@@ -179,13 +153,13 @@ PARTS = [
     ("R29", *r("100k"), {"1": "IBUS_EN", "2": "GND"}, (19.2, -53.3, 90, "F")),
     ("R34", *r("100k"), {"1": "3V3", "2": "IBUS_TX"}, (10.0, -78.6, 0, "F")),  # TxD recessive while the P4 is in reset or boot
     ("J3", "Connector_Generic:Conn_01x03", "I-Bus (JST-PH)", "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
-     {"1": "IBUS", "2": "GND", "3": "IBUS_12V"}, (-3.0, -66.0, 270, "F")),
-    ("F2", "Device:Polyfuse", "500mA 30V (1812L050/30)", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder", {"1": "IBUS_12V", "2": "IBUS_12F"}, (-4.3, -55.0, 90, "F")),
-    ("D3", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA_Handsoldering", {"1": "VBAT", "2": "IBUS_12F"}, (0.5, -51.0, 90, "F")),
+     {"1": "IBUS", "2": "GND", "3": "IBUS_12V"}, (-19.0, -45.0, 270, "F")),
+    ("F2", "Device:Polyfuse", "500mA 30V (1812L050/30)", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder", {"1": "IBUS_12V", "2": "IBUS_12F"}, (-14.6, -45.0, 90, "F")),
+    ("D3", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA_Handsoldering", {"1": "VBAT", "2": "IBUS_12F"}, (-10.2, -45.0, 90, "F")),
 
     # ---- LEDs and buttons
-    ("D6", "Device:LED", "green", LED, {"1": "GND", "2": "LED_PWR_A"}, (-3.5, -78.0, 0, "F")),
-    ("R30", *r("2.2k"), {"1": "3V3", "2": "LED_PWR_A"}, (-3.5, -75.5, 0, "F")),
+    ("D6", "Device:LED", "green", LED, {"1": "GND", "2": "LED_PWR_A"}, (-3.5, -50.0, 0, "F")),
+    ("R30", *r("2.2k"), {"1": "3V3", "2": "LED_PWR_A"}, (-3.5, -52.5, 0, "F")),
     ("D7", "Device:LED", "blue", LED, {"1": "GND", "2": "LED_WIFI_A"}, (-3.5, -45.0, 0, "F")),
     ("R31", *r("1k"), {"1": "LED_WIFI", "2": "LED_WIFI_A"}, (-3.5, -42.5, 0, "F")),
     ("D8", "Device:LED", "amber", LED, {"1": "GND", "2": "LED_COMM_A"}, (-3.5, -38.0, 0, "F")),
@@ -196,10 +170,10 @@ PARTS = [
     ("SW2", "Switch:SW_Push", "MULTI", "Button_Switch_SMD:SW_SPST_PTS810", {"1": "MULTI", "2": "GND"}, (30.5, -59.0, 0, "F")),
 ]
 
-POWER_FLAGS = ["VBAT_IN", "GND", "VBAT", "5V", "3V3A", "IBUS_12V", "IBUS_VS"]
+POWER_FLAGS = ["VBAT_IN", "GND", "VBAT", "5V", "IBUS_12V", "IBUS_VS"]
 
 # wider tracks for the supply and the buses (mm)
 NETCLASSES = {
-    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "5V", "SW", "IBUS_12V", "IBUS_12F"]),  # not GND: a plane net, 0.25 mm stubs into the W5500's 0.5 mm pitch
-    "Bus": (0.3, ["KBUS", "K7", "K8", "3V3", "3V3A", "LLINE", "DOIP_HV", "IBUS", "IBUS_PIN", "IBUS_VS", "IB5V"]),
+    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "5V", "SW", "IBUS_12V", "IBUS_12F"]),
+    "Bus": (0.3, ["GND", "KBUS", "K7", "K8", "3V3", "LLINE", "DOIP_HV", "IBUS", "IBUS_PIN", "IBUS_VS", "IB5V"]),
 }

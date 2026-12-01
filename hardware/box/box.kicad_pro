@@ -598,10 +598,6 @@
       },
       {
         "netclass": "Bus",
-        "pattern": "3V3A"
-      },
-      {
-        "netclass": "Bus",
         "pattern": "LLINE"
       },
       {
@@ -670,10 +666,6 @@
       },
       {
         "netclass": "Bus",
-        "pattern": "/3V3A"
-      },
-      {
-        "netclass": "Bus",
         "pattern": "/LLINE"
       },
       {
@@ -695,6 +687,14 @@
       {
         "netclass": "Bus",
         "pattern": "/IB5V"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "/GND"
       }
     ]
   },

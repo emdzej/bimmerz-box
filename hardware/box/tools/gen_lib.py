@@ -70,12 +70,10 @@ syms = [
            right=[(B, "BUS", 6), (O, "RESET", 14), (O, "SENSE", 15)],
            top=[(PI, "VS", 1), (PO, "VCC", 16)], bottom=[(PI, "GND", 4), (P, "GND", 5), (P, "GND", 12), (P, "GND", 13)],
            datasheet="https://www.melexis.com"),
-    symbol("H1102NL", "T", "H1102NL", "Transformer_SMD:Transformer_Ethernet_CNDtek_H1102N",
-           "10/100BASE-TX transformer, 1:1 with centre taps (Pulse H1102NL), SO-16", 15.24, 22.86,
-           left=[(P, "TD+", 1), (P, "CT", 2), (P, "TD-", 3), (P, "RD+", 6), (P, "CT", 7), (P, "RD-", 8)],
-           right=[(P, "TX+", 16), (P, "CT", 15), (P, "TX-", 14), (P, "RX+", 11), (P, "CT", 10), (P, "RX-", 9)],
-           bottom=[(NC, "NC", 4), (NC, "NC", 5), (NC, "NC", 12), (NC, "NC", 13)],
-           datasheet="https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/H1102NL"),
+    symbol("W5500_Lite", "J", "W5500 Lite", "navx:W5500_Lite_Socket",
+           "W5500 Lite Ethernet module (WIZnet W5500, HanRun HR961160C RJ45 with magnetics), 2x 1x6 at 2.54 mm, 3.3 V", 15.24, 15.24,
+           left=[(PI, "GND", 1), (P, "GND", 2), (I, "MOSI", 3), (I, "SCLK", 4), (I, "CS", 5), (O, "INT", 6)],
+           right=[(P, "GND", 7), (PI, "3V3", 8), (P, "3V3", 9), (NC, "NC", 10), (I, "RST", 11), (O, "MISO", 12)]),
     symbol("OBD-II_Plug", "J", "C-OBD-II-16M", "navx:COMTECH_C-OBD-II-16M", "OBD-II (SAE J1962) 16-pin male plug, right angle, PCB mount", 10.16, 22.86,
            left=[(P, str(i), i) for i in range(1, 9)], right=[(P, str(i), i) for i in range(9, 17)]),
 ]
@@ -121,4 +119,35 @@ fp = f'''(footprint "Waveshare_ESP32-P4-WIFI6-DB_Socket" (version 20241229) (gen
 )
 '''
 open("lib/navx.pretty/Waveshare_ESP32-P4-WIFI6-DB_Socket.kicad_mod", "w").write(fp)
+
+# W5500 Lite (the user's board, Waveshare-style "W5500 Lite" with a HanRun HR961160C jack):
+# 23 x 25 mm, two 1x6 rows 20.32 apart along the long edges, 2.54 pitch; the pin nearest the
+# jack 6.50 mm from the jack-end edge (18.50 from the far edge), the far pin 5.80 from that edge.
+# Its pins point down, away from the jack; here on two 1x6 female headers. Seen from above with
+# the jack's opening away from you (-y): left row GND GND MOSI SCLK CS INT, right row GND 3V3 3V3
+# NC RST MISO, both from the jack end. Origin: the module's centre.
+WW, WH = 23.0, 25.0
+wrow = 20.32 / 2
+wp = []
+for i in range(6):
+    y = round(-WH / 2 + 6.5 + i * 2.54, 3)
+    wp.append((i + 1, -wrow, y)); wp.append((i + 7, wrow, y))
+wpad = " ".join(f'(pad "{n}" thru_hole {"rect" if n == 1 else "circle"} (at {x} {y}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (uuid "{u()}"))' for n, x, y in wp)
+wy1, wy6 = -WH / 2 + 6.5, -WH / 2 + 6.5 + 5 * 2.54
+wfp = f'''(footprint "W5500_Lite_Socket" (version 20241229) (generator "navx_gen_lib") (layer "F.Cu")
+  (descr "W5500 Lite Ethernet module (23x25 mm, HR961160C RJ45 over the -y end) on two 1x6 female headers, rows 20.32 apart; pin 1 = GND at the jack end, left")
+  (property "Reference" "REF**" (at 0 {WH/2 + 1.5} 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "W5500 Lite" (at 0 0 0) (layer "F.Fab") (uuid "{u()}") (effects (font (size 1 1) (thickness 0.15))))
+  (attr through_hole)
+  {rect(-WW/2, -WH/2, WW/2, WH/2, "F.Fab", 0.1)}
+  {rect(-8.05, -WH/2 - 2.0, 8.05, -WH/2 + 15.0, "F.Fab", 0.1)}
+  (fp_text user "RJ45" (at 0 {-WH/2 + 3} 0) (layer "F.Fab") (uuid "{u()}") (effects (font (size 1 1) (thickness 0.15))))
+  {rect(-WW/2 - 0.25, -WH/2 - 2.25, WW/2 + 0.25, WH/2 + 0.25, "F.CrtYd", 0.05)}
+  {rect(-wrow - 1.35, wy1 - 1.35, -wrow + 1.35, wy6 + 1.35, "F.SilkS", 0.12)}
+  {rect(wrow - 1.35, wy1 - 1.35, wrow + 1.35, wy6 + 1.35, "F.SilkS", 0.12)}
+  {line(-wrow - 2.2, wy1 - 1.35, -wrow - 2.2, wy1 + 1.35, "F.SilkS", 0.12)}
+  {wpad}
+)
+'''
+open("lib/navx.pretty/W5500_Lite_Socket.kicad_mod", "w").write(wfp)
 print("lib written")
