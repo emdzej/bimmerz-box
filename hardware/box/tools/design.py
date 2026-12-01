@@ -51,8 +51,8 @@ MOD = {
     "9": "IBUS_TX", "7": "IBUS_RX", "6": "IBUS_EN", "5": "IBUS_SEN",
     "4": "LED_WIFI", "29": "LED_COMM", "2": "CAN_S",
     # right column (pins 21-40, front to back)
-    "21": "KTX", "22": "KRX", "24": "K7_EN", "25": "K8_EN", "26": "DOIP_ACT", "27": "LLINE_DRV",
-    "1": "CAN_TX", "31": "CAN_RX", "32": "MULTI", "34": "LED_FAULT", "35": "VBAT_SENSE",
+    "21": "KTX", "22": "KRX", "24": "K7_EN", "25": "K8_EN", "26": "DOIP_ACT", "27": "LED_FAULT",  # GPIO26/27: USB pins at reset, LEDs only
+    "1": "CAN_TX", "31": "CAN_RX", "32": "MULTI", "34": "LLINE_DRV", "35": "VBAT_SENSE",
 }
 
 PARTS = [

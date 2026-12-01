@@ -2,7 +2,7 @@
 
 *Draft, not built. State 2026-12-01: ERC 0 errors; routed on 2 layers, DRC 0 errors,
 0 unconnected, 0 parity issues (2 warnings: J1's and J3's footprints differ from the
-library, their edge silk removed). 248 GND vias (stitching between the pours, autostitch.py; all vias 0.6/0.3);
+library, their edge silk removed). 127 GND vias (stitching between the pours, autostitch.py; all vias 0.6/0.3);
 the buck's, its caps', the TVS's, U12's and the module socket's pin 28 GND pads poured solid. The OBD plug sits on the
 board's centre line (pins x −8..20, the board x −22.65..34.65); 5V runs 0.6 mm (Supply class). Circuit, placement and
 the routed board (b948eab) reviewed; this re-route (plug centred, vias, 5V) not yet.*
@@ -107,20 +107,22 @@ end, 21–40 up the right):
 | 24 | GPIO46 | K7_EN |
 | 25 | GPIO33 | K8_EN |
 | 26 | GPIO32 | DOIP_ACT |
-| 27 | GPIO27 | LLINE_DRV |
+| 27 | GPIO27 | LED_FAULT |
 | 29 | GPIO26 | LED_COMM |
 | 30 | RUN | RUN |
 | 31 | GPIO23 | CAN_RX |
 | 32 | GPIO22 | MULTI |
-| 34 | GPIO21 | LED_FAULT |
+| 34 | GPIO21 | LLINE_DRV |
 | 35 | GPIO20 | VBAT_SENSE |
 | 36 | 3V3 | 3V3 |
 | 39 | VSYS | 5V |
 
 GPIO7/8 (the module's I2C, with its codec and 2.2k pull-ups) and GPIO24/25
-(its USB) are left alone. GPIO26 is one of the P4's USB FS PHY pins, its level at reset
-unknown: it drives the COMM LED (harmless if it blinks at boot), while CAN_TX (GPIO52) and
-CAN_S (GPIO51) are on plain pins.
+(its USB) are left alone. GPIO26/27 are the P4's second USB FS PHY: at reset they are
+in USB mode (the datasheet: their pull-ups follow the USB block), so they drive only the COMM
+and FAULT LEDs (a blink at boot is harmless). Everything that reaches the car is on plain pins:
+CAN_TX GPIO52, CAN_S GPIO51, LLINE_DRV GPIO21 (it was on GPIO27, where a USB pull-up at reset
+could have pulled OBD 15 low). The module's own USB-C is GPIO24/25 (USB Serial/JTAG).
 
 ## Building it
 
