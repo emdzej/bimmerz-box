@@ -7,7 +7,7 @@ silk) are rule areas, so DRC takes those vias out too."""
 import json, os, subprocess, sys, pcbnew
 
 K = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-SOLID = ("U1", "C1", "C2", "C4", "C35", "D2")  # the buck and its input/output caps, the TVS
+SOLID = ("U1", "C1", "C2", "C4", "C35", "D2", "U12")  # U12: its GND pad gets one spoke only  # the buck and its input/output caps, the TVS
 path = sys.argv[1]
 pitch = float(sys.argv[2]) if len(sys.argv) > 2 else 2.5
 mm = pcbnew.FromMM
@@ -32,11 +32,12 @@ def gnd_at(x, y):
 bb = b.GetBoardEdgesBoundingBox()
 x0, y0, x1, y1 = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()))
 added = 0
+have = [(pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
 y = y0 + pitch / 2
 while y < y1:
     x = x0 + pitch / 2
     while x < x1:
-        if gnd_at(x, y):
+        if gnd_at(x, y) and not any(abs(vx - x) < 0.9 and abs(vy - y) < 0.9 for vx, vy in have):  # run twice: no doubles
             v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
             v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(gnd); b.Add(v); added += 1
         x += pitch

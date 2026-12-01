@@ -10,7 +10,7 @@ import os, sys, math, pcbnew
 
 path = sys.argv[1] if len(sys.argv) > 1 else "box.kicad_pcb"
 mm, tomm = pcbnew.FromMM, pcbnew.ToMM
-VIA_D, VIA_DRILL, STUB = 0.5, 0.25, 0.25
+VIA_D, VIA_DRILL, STUB = 0.6, 0.3, 0.25
 CLR = 0.2  # a little over the 0.15 rule: keeps room for the router beside each via
 
 b = pcbnew.LoadBoard(path)

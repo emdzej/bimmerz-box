@@ -2,9 +2,10 @@
 
 *Draft, not built. State 2026-12-01: ERC 0 errors; routed on 2 layers, DRC 0 errors,
 0 unconnected, 0 parity issues (2 warnings: J1's and J3's footprints differ from the
-library, their edge silk removed). 179 GND vias (stitching between the pours, autostitch.py);
-the buck's, its caps' and the TVS's GND pads poured solid. Circuit and placement reviewed;
-the routed board not yet.*
+library, their edge silk removed). 267 GND vias (stitching between the pours, autostitch.py; all vias 0.6/0.3);
+the buck's, its caps', the TVS's and U12's GND pads poured solid. The OBD plug sits on the
+board's centre line (pins x −8..20, the board x −22.65..34.65); 5V runs 0.6 mm (Supply class). Circuit, placement and
+the routed board (b948eab) reviewed; this re-route (plug centred, vias, 5V) not yet.*
 
 The car side of the Bimmerz Box: a carrier for the Waveshare
 [ESP32-P4-WIFI6-DB](https://docs.waveshare.com/ESP32-P4-WIFI6-DB) with the OBD-II
@@ -156,10 +157,9 @@ the bus lines and 3V3 0.3 mm; the rest 0.25 mm.
   TxD/SEN/STA V_IH 0.75·VCC, Figure 8's application circuit). One deviation: VS has
   10 µF + 47 nF where Figure 8 shows 100 µF; decide whether a 100 µF electrolytic
   is worth the room.
-- Before the next re-route (from the routed-board review): 71 vias are 0.5/0.25 mm, so check
-  the fab's minimum drill or make them 0.6/0.3; tighten the ERX pair to about 0.45 mm
-  with 1.5 mm or more between the pairs; widen 5V (buck → module pin 39, about 47 mm)
-  to 0.8 mm where it fits.
+- The Ethernet pairs' spacing (routed-board review M2): Freerouting doesn't keep pairs, so
+  ERX may still run looser than ETX; check it on the board (about 0.45 mm within a pair,
+  1.5 mm or more between the pairs) and nudge by hand if needed.
 - The OBD Ethernet pairs to J5 (about 55 mm, line side, no magnetics on the board):
   each pair side by side on one layer, clear of the buck's SW node.
 - J4's right row (GND 3V3 3V3 NC RST MISO) comes from the module's drawing only;

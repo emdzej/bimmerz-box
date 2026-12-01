@@ -58,7 +58,7 @@ PARTS = [
     # ---- the plug, power
     ("J1", "navx:OBD-II_Plug", "C-OBD-II-16M", "navx:COMTECH_C-OBD-II-16M",
      {"3": "ETX_P", "4": "GND", "5": "GND", "6": "CANH_OBD", "7": "K7", "8": "K8", "11": "ETX_N", "12": "ERX_P",
-      "13": "ERX_N", "14": "CANL_OBD", "15": "LLINE", "16": "VBAT_IN"}, (0, 0, 0, "F")),
+      "13": "ERX_N", "14": "CANL_OBD", "15": "LLINE", "16": "VBAT_IN"}, (-8.0, 0, 0, "F")),  # pins x -8..20: centred on the board (x 6)
     ("F1", "Device:Polyfuse", "750mA 33V (1812L075/33)", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
      {"1": "VBAT_IN", "2": "VBAT_F"}, (31.6, -6.0, 90, "B")),
     ("D1", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA_Handsoldering", {"1": "VBAT", "2": "VBAT_F"}, (31.6, -14.0, 270, "B")),
@@ -174,6 +174,7 @@ POWER_FLAGS = ["VBAT_IN", "GND", "VBAT", "5V", "IBUS_12V", "IBUS_VS"]
 
 # wider tracks for the supply and the buses (mm)
 NETCLASSES = {
-    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "5V", "SW", "IBUS_12V", "IBUS_12F"]),
+    "Supply": (0.6, ["5V"]),  # buck → module VSYS, about 47 mm: 0.6 mm keeps the drop under 50 mV at 1 A
+    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "SW", "IBUS_12V", "IBUS_12F"]),
     "Bus": (0.3, ["GND", "KBUS", "K7", "K8", "3V3", "LLINE", "DOIP_HV", "IBUS", "IBUS_PIN", "IBUS_VS", "IB5V"]),
 }
