@@ -574,10 +574,6 @@
       },
       {
         "netclass": "Power",
-        "pattern": "GND"
-      },
-      {
-        "netclass": "Power",
         "pattern": "IBUS_12V"
       },
       {
@@ -647,10 +643,6 @@
       {
         "netclass": "Power",
         "pattern": "/SW"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/GND"
       },
       {
         "netclass": "Power",

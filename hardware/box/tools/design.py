@@ -36,7 +36,7 @@ BOARD = (-6.65, -83.0, 34.65, 2.25)  # x0, y0, x1, y1
 # the module: centre at (14, -47), USB-C end at the back (y -82), the antenna end toward the plug
 # (its overhang ends at y -6.1): no copper under the antenna
 MODULE = (14.0, -47.0)
-ANTENNA_KEEPOUT = (6.5, -14.5, 21.5, -4.6)  # the antenna is 13 mm wide, x 7.5..20.5
+ANTENNA_KEEPOUT = (6.5, -14.5, 21.5, -5.8)  # to y -5.8: the antenna ends at -6.1; OBD 12/13 need the channel  # the antenna is 13 mm wide, x 7.5..20.5
 
 # GPIOs (module pins): see docs; GPIO7/8 are the module's I2C (codec, 2.2k pull-ups), GPIO24/25
 # its USB header, so unused here
@@ -58,18 +58,18 @@ PARTS = [
      {"3": "ETX_P", "4": "GND", "5": "GND", "6": "CANH_OBD", "7": "K7", "8": "K8", "11": "ETX_N", "12": "ERX_P",
       "13": "ERX_N", "14": "CANL_OBD", "15": "LLINE", "16": "VBAT_IN"}, (0, 0, 0, "F")),
     ("F1", "Device:Polyfuse", "750mA 33V (1812L075/33)", "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
-     {"1": "VBAT_IN", "2": "VBAT_F"}, (31.6, -8.3, 90, "B")),
-    ("D1", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA_Handsoldering", {"1": "VBAT", "2": "VBAT_F"}, (31.6, -16.5, 90, "B")),
+     {"1": "VBAT_IN", "2": "VBAT_F"}, (31.6, -6.0, 90, "B")),
+    ("D1", "Device:D_Schottky", "SS34", "Diode_SMD:D_SMA_Handsoldering", {"1": "VBAT", "2": "VBAT_F"}, (31.6, -14.0, 270, "B")),
     ("D2", "Device:D_TVS", "SMBJ20A", "Diode_SMD:D_SMB_Handsoldering", {"1": "VBAT", "2": "GND"}, (26.9, -10.0, 90, "B")),
     ("C1", "Device:C", "10uF 50V", "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder", {"1": "VBAT", "2": "GND"}, (26.4, -17.8, 90, "B")),
-    ("C2", "Device:C", "10uF 50V", "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder", {"1": "VBAT", "2": "GND"}, (26.4, -23.0, 90, "B")),
+    ("C2", "Device:C", "10uF 50V", "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder", {"1": "VBAT", "2": "GND"}, (31.1, -20.2, 0, "B")),
     ("U1", "Regulator_Switching:AP63205WU", "AP63205WU", "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
      {"1": "5V", "2": "EN_UV", "3": "VBAT", "4": "GND", "5": "SW", "6": "BST"}, (31.1, -23.6, 0, "B")),
-    ("R1", *r("100k"), {"1": "VBAT", "2": "EN_UV"}, (25.6, -28.6, 90, "B")),
-    ("R2", *r("21k 1%"), {"1": "EN_UV", "2": "GND"}, (27.8, -28.6, 90, "B")),
-    ("C3", *c("100nF"), {"1": "SW", "2": "BST"}, (31.1, -27.4, 0, "B")),
+    ("R1", *r("100k"), {"1": "VBAT", "2": "EN_UV"}, (25.1, -28.6, 90, "B")),
+    ("R2", *r("21k 1%"), {"1": "EN_UV", "2": "GND"}, (27.3, -28.6, 90, "B")),
+    ("C3", *c("100nF"), {"1": "SW", "2": "BST"}, (27.1, -24.1, 90, "B")),
     ("L1", "Device:L", "4.7uH (SRN4018-4R7M)", "Inductor_SMD:L_Bourns-SRN4018",
-     {"1": "SW", "2": "5V"}, (31.3, -32.6, 0, "B")),
+     {"1": "SW", "2": "5V"}, (31.1, -28.6, 180, "B")),
     ("C4", "Device:C", "22uF 16V", "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", {"1": "5V", "2": "GND"}, (29.6, -36.6, 0, "B")),
     ("C35", "Device:C", "22uF 16V", "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", {"1": "5V", "2": "GND"}, (29.6, -39.6, 0, "B")),
     ("R3", *r("100k"), {"1": "VBAT", "2": "VBAT_SENSE"}, (25.6, -43.3, 90, "B")),
@@ -114,7 +114,7 @@ PARTS = [
     ("U4", "Interface_CAN_LIN:TJA1051T-3", "TJA1051T/3", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
      {"1": "CAN_TX", "2": "GND", "3": "5V", "4": "CAN_RX", "5": "3V3", "6": "CANL", "7": "CANH", "8": "GND"}, (11.0, -18.5, 0, "B")),
     ("L2", "Filter:Choke_CommonMode_FerriteCore_1234", "744232102 (WE-SL2)", "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
-     {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.0, 0, "B")),
+     {"1": "CANH", "4": "CANH_OBD", "2": "CANL", "3": "CANL_OBD"}, (12.0, -25.0, 180, "B")),
     ("D4", "Power_Protection:NUP2105L", "NUP2105L", SOT23, {"1": "CANH_OBD", "2": "CANL_OBD", "3": "GND"}, (19.3, -25.0, 0, "B")),
     ("C11", *c("100nF"), {"1": "5V", "2": "GND"}, (17.5, -16.8, 0, "B")),
     ("C12", *c("100nF"), {"1": "3V3", "2": "GND"}, (17.5, -19.6, 0, "B")),
@@ -125,10 +125,10 @@ PARTS = [
       "11": "3V3A", "14": "GND", "15": "3V3A", "16": "GND", "17": "3V3A", "19": "GND", "20": "TOCAP", "21": "3V3A",
       "22": "1V2O", "28": "3V3", "29": "GND", "30": "XI", "31": "XO", "32": "ETH_CS", "33": "ETH_SCLK", "34": "ETH_MISO",
       "35": "ETH_MOSI", "36": "ETH_INT", "37": "ETH_RST", "48": "GND",
-      "23": "GND", "38": "GND", "39": "GND", "40": "GND", "41": "GND", "42": "GND"}, (14.0, -38.0, 0, "B")),
+      "23": "GND", "38": "GND", "39": "GND", "40": "GND", "41": "GND", "42": "GND"}, (14.0, -38.0, 180, "B")),
     ("T1", "navx:H1102NL", "H1102NL", "Transformer_SMD:Transformer_Ethernet_CNDtek_H1102N",
      {"1": "TXP", "2": "TXCT", "3": "TXN", "6": "RDP", "7": "RXBIAS", "8": "RDN", "9": "ERX_N", "10": "BS3",
-      "11": "ERX_P", "14": "ETX_N", "15": "BS4", "16": "ETX_P"}, (-0.4, -12.5, 0, "B")),
+      "11": "ERX_P", "14": "ETX_N", "15": "BS4", "16": "ETX_P"}, (-0.4, -12.5, 180, "B")),
     ("R15", *r("49.9 1%"), {"1": "3V3A", "2": "TXP"}, (-5.0, -31.0, 90, "B")),
     ("R16", *r("49.9 1%"), {"1": "3V3A", "2": "TXN"}, (-2.8, -31.0, 90, "B")),
     ("R17", *r("10"), {"1": "3V3A", "2": "TXCT"}, (-0.6, -31.0, 90, "B")),
@@ -142,8 +142,8 @@ PARTS = [
     ("R21", *r("75 1%"), {"1": "BS4", "2": "BS"}, (-2.6, -22.9, 90, "B")),
     ("C17", "Device:C", "4.7nF 2kV", "Capacitor_SMD:C_1808_4520Metric", {"1": "BS", "2": "GND"}, (-0.8, -26.5, 0, "B")),
     ("R22", *r("12.4k 1%"), {"1": "EXRES1", "2": "GND"}, (7.7, -42.2, 90, "B")),
-    ("C18", *c("10nF"), {"1": "1V2O", "2": "GND"}, (9.5, -45.6, 0, "B")),
-    ("C19", *c("4.7uF"), {"1": "TOCAP", "2": "GND"}, (13.5, -45.6, 0, "B")),
+    ("C18", *c("10nF"), {"1": "1V2O", "2": "GND"}, (14.2, -46.2, 90, "B")),
+    ("C19", *c("4.7uF"), {"1": "TOCAP", "2": "GND"}, (12.0, -46.2, 90, "B")),
     ("FB1", "Device:FerriteBead", "120R@100MHz 0603", "Inductor_SMD:L_0603_1608Metric", {"1": "3V3", "2": "3V3A"}, (9.5, -30.6, 0, "B")),
     ("C20", *c("10uF"), {"1": "3V3A", "2": "GND"}, (13.4, -30.6, 0, "B")),
     ("C21", *c("100nF"), {"1": "3V3A", "2": "GND"}, (7.7, -34.4, 90, "B")),
@@ -152,12 +152,12 @@ PARTS = [
     ("C24", *c("100nF"), {"1": "3V3", "2": "GND"}, (20.3, -38.2, 90, "B")),
     ("C25", *c("10uF"), {"1": "3V3", "2": "GND"}, (17.6, -30.6, 0, "B")),
     ("Y1", "Device:Crystal_GND24", "25MHz 20ppm 18pF", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
-     {"1": "XI", "2": "GND", "3": "XO", "4": "GND"}, (14.0, -50.5, 0, "B")),
-    ("C26", *c("18pF"), {"1": "XI", "2": "GND"}, (9.2, -50.5, 90, "B")),
-    ("C27", *c("18pF"), {"1": "XO", "2": "GND"}, (18.8, -50.5, 90, "B")),
-    ("R23", *r("1M"), {"1": "XI", "2": "XO"}, (14.0, -54.3, 0, "B")),
+     {"1": "XI", "2": "GND", "3": "XO", "4": "GND"}, (18.1, -46.6, 0, "B")),
+    ("C26", *c("18pF"), {"1": "XI", "2": "GND"}, (15.9, -51.0, 90, "B")),
+    ("C27", *c("18pF"), {"1": "XO", "2": "GND"}, (20.1, -51.0, 90, "B")),
+    ("R23", *r("1M"), {"1": "XI", "2": "XO"}, (18.0, -54.1, 0, "B")),
     ("R24", *r("10k"), {"1": "3V3", "2": "ETH_RST"}, (20.3, -42.2, 90, "B")),
-    ("C28", *c("1uF"), {"1": "ETH_RST", "2": "GND"}, (17.5, -45.6, 0, "B")),
+    ("C28", *c("1uF"), {"1": "ETH_RST", "2": "GND"}, (9.9, -46.2, 90, "B")),
 
     # ---- I-Bus: TH3122 as Melexis' application circuit, to J3
     ("U6", "navx:TH3122", "TH3122.4 KDF", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
@@ -200,6 +200,6 @@ POWER_FLAGS = ["VBAT_IN", "GND", "VBAT", "5V", "3V3A", "IBUS_12V", "IBUS_VS"]
 
 # wider tracks for the supply and the buses (mm)
 NETCLASSES = {
-    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "5V", "SW", "GND", "IBUS_12V", "IBUS_12F"]),
+    "Power": (0.4, ["VBAT_IN", "VBAT_F", "VBAT", "5V", "SW", "IBUS_12V", "IBUS_12F"]),  # not GND: a plane net, 0.25 mm stubs into the W5500's 0.5 mm pitch
     "Bus": (0.3, ["KBUS", "K7", "K8", "3V3", "3V3A", "LLINE", "DOIP_HV", "IBUS", "IBUS_PIN", "IBUS_VS", "IB5V"]),
 }

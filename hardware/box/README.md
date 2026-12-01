@@ -123,7 +123,8 @@ python3 tools/gen_bom.py         # bom.csv
 
 Layers: F.Cu signals, In1 a solid GND plane (no tracks), In2 and B.Cu signals,
 GND poured on all four. The supply is routed 0.4 mm (VBAT_IN, VBAT_F, VBAT, 5V,
-SW, GND, IBUS_12V/12F); the bus lines and 3V3/3V3A 0.3 mm; the rest 0.25 mm.
+SW, IBUS_12V/12F); GND is a plane net, 0.25 mm stubs to its vias (the W5500's
+0.5 mm pitch takes nothing wider); the bus lines and 3V3/3V3A 0.3 mm; the rest 0.25 mm.
 
 ## To check before ordering
 
