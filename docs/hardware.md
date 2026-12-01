@@ -17,7 +17,23 @@ coding workflows without external tooling.
 - Field-updatable over the air for both firmware and asset payloads.
 - BOM target ≤ $35 in 100-unit volume.
 
-### 1.2 Non-goals
+### 1.2 Base board
+
+The Box is to be based on the Waveshare
+[ESP32-P4-WIFI6-DB](https://www.waveshare.com/product/esp32-related/boards-kits/esp32-p4/esp32-p4-wifi6-db.htm)
+(decided 2026-12-01). From Waveshare's product page: an ESP32-P4NRW32X
+(32 MB PSRAM in the package) with 32 MB flash, and an **ESP32-C5**
+(ESP32-C5-MINI-1) for Wi-Fi 6 on 2.4 and 5 GHz and Bluetooth 5, joined over
+SDIO; a TF card slot, USB-C for power and programming, USB 2.0 OTG on a
+4-pin header, MIPI-DSI and MIPI-CSI, two 2x20 headers. Variants: -DB (PCB
+antenna), -DB-M (headers fitted), -DB-U / -DB-UM (FPC antenna).
+
+Not yet followed through in this spec: it names an ESP32-C6 as the radio
+co-processor (sections 2, 4.2, the BOM). Those become the board's C5. The
+board's size, pinout and power input are on its wiki
+(docs.waveshare.com/ESP32-P4-WIFI6-DB), not read yet.
+
+### 1.3 Non-goals
 
 - J2534 passthrough emulation. The web apps are the only intended frontend.
 - Cellular / cloud connectivity. The dongle is AP-only inside the car.
