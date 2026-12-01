@@ -5,7 +5,7 @@
 library, their edge silk removed). 786 GND vias (stitching between the pours, autostitch.py, which also joins pour pieces the route cut off; route.sh fails a route that leaves GND fill under 2700 mm2 on F.Cu or 2300 on B.Cu, or any DRC warning but the library mismatches; all vias 0.6/0.3);
 the buck's, its caps', the TVS's, U12's and the module socket's pin 28 GND pads poured solid. The OBD plug sits on the
 board's centre line (pins x −8..20, the board x −22.65..34.65); 5V runs 0.6 mm (Supply class). Circuit, placement and
-the routed board (b948eab) reviewed; this re-route (plug centred, vias, 5V) not yet.*
+the routed board reviewed through 5b110f4 (plug centred, 5V, L-line pin, both module variants).*
 
 The car side of the Bimmerz Box: a carrier for the Waveshare
 [ESP32-P4-WIFI6-DB](https://docs.waveshare.com/ESP32-P4-WIFI6-DB) with the OBD-II
