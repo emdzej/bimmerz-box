@@ -104,11 +104,12 @@ GitHub issue.
 Symptoms: C6 link fails, no Wi-Fi.
 
 Since the move to ESP-IDF 6.1 the firmware uses ESP-Hosted 3.x
-(`espressif/esp_hosted >= 2.11`, required by `esp_wifi_remote` 1.x). The
-C6 co-processor must run the matching ESP-Hosted slave firmware: the
-Waveshare boards ship with a 1.4.x slave preflashed, and an older host/slave
-pair failed with a NULL queue assertion after SDIO bring-up. Reflash the C6
-with the ESP-Hosted 3.x slave firmware.
+(`espressif/esp_hosted >= 2.11`, required by `esp_wifi_remote` 1.x).
+ESP-Hosted lists a 3.x host as back-compatible with the 1.x co-processor
+firmware the Waveshare boards ship on the C6, so Wi-Fi should come up
+without touching the C6. (The older failure, a NULL queue assertion after
+SDIO bring-up, was a 2.x host against that 1.4 slave.) If the C6 link
+fails, reflash the C6 with ESP-Hosted 3.x co-processor firmware.
 
 ## More help
 
