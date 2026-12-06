@@ -474,15 +474,12 @@ These are deferred to a later iteration. Documented so callers know.
 
 ### 11.3 C6 radio firmware (not yet implemented)
 
-Planned, not built:
+Planned, not built. Full plan, ESP-Hosted 3.x API, open questions and bench steps:
+[c6-ota-plan.md](c6-ota-plan.md). In short:
 
-- C6 firmware blob to live in the `c6_fw` partition (1 MB slot at
-  `0xe20000`).
-- `c6_host` component would own the ESP-Hosted master and the C6
-  bootloader protocol over SDIO.
-- Upload path TBD (likely `POST /settings/ota/c6`) — handler would
-  stream the image into `c6_fw` then trigger a C6 reflash via the
-  ESP-Hosted slave's update protocol.
+- C6 image (ESP-Hosted `cp/`, esp32c6, SDIO) uploaded via `POST /settings/ota/c6` into the
+  `c6_fw` partition (1 MB slot at `0xe20000`; may need merging with `spare` if the image is bigger).
+- `c6_host` pushes it over SDIO with `eh_host_cp_ota_begin/write/end/activate`, then the P4 restarts.
 - Rare path — C6 firmware updates ride along with major P4 releases.
 
 ### 11.4 Asset OTA (not yet implemented — covered ad-hoc by SD writes)
