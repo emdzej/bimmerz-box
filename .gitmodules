@@ -1,0 +1,3 @@
+[submodule "deps/ediabasx-embedded"]
+	path = deps/ediabasx-embedded
+	url = ../ediabasx-embedded.git

@@ -1,13 +1,6 @@
-## Path dependency on ediabasx-embedded during development.
-##
-## When ediabasx-embedded is published to the ESP component registry
-## (or pinned to a git tag), switch to:
-##
-##   dependencies:
-##     ediabasx-embedded:
-##       git: https://github.com/<org>/ediabasx-embedded
-##       version: ">=0.1.0"
+## ediabasx-embedded (the BEST/2 VM, one source) is a git submodule at deps/ediabasx-embedded.
+## `git submodule update --init` after cloning bimmerz-box.
 
 dependencies:
   ediabasx-embedded:
-    path: ../../../../ediabasx-embedded
+    path: ../../../deps/ediabasx-embedded

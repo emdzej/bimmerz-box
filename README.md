@@ -133,14 +133,9 @@ idf.py build
 idf.py -p /dev/cu.usbmodem<...> flash monitor
 ```
 
-The build pulls [`ediabasx-embedded`](https://github.com/emdzej/ediabasx-embedded)
-as a sibling repo via a path dependency — clone it next to bimmerz-box:
-
-```
-~/Projects/my/
-├── bimmerz-box/
-└── ediabasx-embedded/   ← checked out alongside
-```
+The build uses [`ediabasx-embedded`](https://github.com/emdzej/ediabasx-embedded)
+(the BEST/2 VM) from a git submodule at `deps/ediabasx-embedded`. Clone with
+`git clone --recurse-submodules`, or run `git submodule update --init` first.
 
 ## Build the dashboard
 

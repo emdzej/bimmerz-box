@@ -50,7 +50,7 @@ bimmerz-box/
 │   ├── sdkconfig.defaults.waveshare_p4_wifi6            # board overrides (phase 2)
 │   ├── sdkconfig.defaults.dongle                        # board overrides (phase 3)
 │   ├── partitions.csv
-│   ├── idf_component.yml     # pulls ediabasx-embedded from its own repo
+│   ├── idf_component.yml     # idf only; ediabasx-embedded comes from deps/ (submodule)
 │   ├── main/
 │   │   ├── CMakeLists.txt
 │   │   └── app_main.c        # boot orchestration only (~150 LOC)
