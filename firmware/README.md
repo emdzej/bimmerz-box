@@ -5,7 +5,7 @@ and `../docs/firmware.md` for the design.
 
 ## Prerequisites
 
-- ESP-IDF v5.4.4 with the `esp32p4` target installed.
+- ESP-IDF v6.1 (built with v6.1.1) with the `esp32p4` target installed.
 - One of the supported dev boards (or the custom PCB):
   - [Waveshare ESP32-P4 Module DEV-KIT](https://docs.waveshare.com/ESP32-P4-Module-DEV-KIT) — phase 1 (SoM + carrier)
   - [Waveshare ESP32-P4-WiFi6 Devkit](https://docs.waveshare.com/ESP32-P4-WIFI6) — phase 2 (single-board)

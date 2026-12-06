@@ -8,6 +8,6 @@
 CONFIG_BIMMERZ_BOARD_WAVESHARE_P4_WIFI6=y
 
 # ---- ESP-Hosted: C6 as Wi-Fi+BLE co-processor over SDIO --------------------
-# Same 1.4.x defaults as the Module DEV-KIT — the standard P4 SDIO Slot 1
+# Same ESP-Hosted defaults as the Module DEV-KIT — the standard P4 SDIO Slot 1
 # pin map applies (CLK=18, CMD=19, D0=14, D1=15, D2=16, D3=17, RST=54).
 CONFIG_SLAVE_IDF_TARGET_ESP32C6=y

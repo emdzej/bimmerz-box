@@ -1,0 +1,3 @@
+## cJSON: ESP-IDF 6 removed the built-in json component; the registry one also works on 5.x.
+dependencies:
+  espressif/cjson: "^1.7.19"

@@ -125,7 +125,7 @@ Server / chip metadata.
 {
   "firmware": "1.0.0",
   "chip_id": "AA:BB:CC:DD:EE:FF",
-  "idf_version": "v5.4.4",
+  "idf_version": "v6.1.1",
   "uptime_s": 12345,
   "free_heap_kb": 8192,
   "largest_block_kb": 4096

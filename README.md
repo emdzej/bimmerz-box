@@ -28,7 +28,7 @@ installer, no cable on the laptop, no Windows VM.
 
 | Path | What lives here |
 |---|---|
-| [`firmware/`](firmware/) | ESP-IDF v5.4.4 project. P4 application firmware + a tree of components (board pinmaps, JSON-RPC, CAN/K-line transports, ediabasx VM bridge, OTA manager, settings UI, file API). |
+| [`firmware/`](firmware/) | ESP-IDF v6.1 project. P4 application firmware + a tree of components (board pinmaps, JSON-RPC, CAN/K-line transports, ediabasx VM bridge, OTA manager, settings UI, file API). |
 | [`dashboard/`](dashboard/) | Svelte 5 home app served at `/` from the dongle's SD card. Auto-discovers installed apps via `/api/files`. |
 | [`hardware/`](hardware/) | KiCad project for the custom dongle PCB. Schematic + layout + the Various.pretty footprint library. |
 | [`docs/`](docs/) | Architecture: [`firmware.md`](docs/firmware.md), [`hardware.md`](docs/hardware.md), [`api.md`](docs/api.md), [`dev-board-pinout.md`](docs/dev-board-pinout.md). |

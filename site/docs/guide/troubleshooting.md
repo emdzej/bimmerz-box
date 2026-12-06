@@ -103,9 +103,12 @@ GitHub issue.
 
 Symptoms: C6 link fails, no Wi-Fi.
 
-The firmware pins `espressif/esp_hosted` to `^1.4.0` deliberately —
-2.x crashed on the Waveshare DEV-KIT with a NULL queue assertion at
-boot. If you've manually bumped the version, revert to 1.4.x.
+Since the move to ESP-IDF 6.1 the firmware uses ESP-Hosted 3.x
+(`espressif/esp_hosted >= 2.11`, required by `esp_wifi_remote` 1.x). The
+C6 co-processor must run the matching ESP-Hosted slave firmware: the
+Waveshare boards ship with a 1.4.x slave preflashed, and an older host/slave
+pair failed with a NULL queue assertion after SDIO bring-up. Reflash the C6
+with the ESP-Hosted 3.x slave firmware.
 
 ## More help
 

@@ -23,19 +23,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-    inputs:
-      ediabasx_embedded_ref:
-        description: "ediabasx-embedded ref to build against (overrides default)"
-        required: false
-        default: ""
-
-env:
-  # Sibling-repo pin. Bare semver — no `v` prefix, matches the tag
-  # convention in ediabasx-embedded/CHANGELOG.md. Bump alongside any
-  # ediabasx-embedded release. The workflow_dispatch input above lets
-  # you override per-run without editing this file (e.g. to verify a
-  # branch before tagging).
-  EDIABASX_EMBEDDED_DEFAULT_REF: "0.1.0"
 
 jobs:
   build:
@@ -54,19 +41,9 @@ jobs:
           # Without full history (tags + commits), it falls back to
           # "unknown" instead of the commit sha.
           fetch-depth: 0
-
-      - name: Checkout sibling ediabasx-embedded
-        # firmware/components/ediabasx_platform/idf_component.yml has a
-        # path dep `../../../../ediabasx-embedded`. From the deep
-        # component path that resolves to $GITHUB_WORKSPACE, so the
-        # sibling repo has to land right next to bimmerz-box.
-        # If either checkout moves, the relative path in
-        # ediabasx_platform's idf_component.yml has to follow.
-        uses: actions/checkout@v4
-        with:
-          repository: emdzej/ediabasx-embedded
-          ref: ${{ inputs.ediabasx_embedded_ref || env.EDIABASX_EMBEDDED_DEFAULT_REF }}
-          path: ediabasx-embedded
+          # ediabasx-embedded (the BEST/2 VM) is a git submodule at deps/ediabasx-embedded;
+          # its pinned commit is the version built. Bump it with a submodule commit.
+          submodules: recursive
 
       - name: Merge board-specific sdkconfig defaults
         # Going through `-DSDKCONFIG_DEFAULTS='a;b'` doesn't survive
@@ -86,10 +63,10 @@ jobs:
           } >> sdkconfig.defaults
           tail -20 sdkconfig.defaults
 
-      - name: Build (ESP-IDF v5.4.4, esp32p4, board=${{ matrix.board }})
+      - name: Build (ESP-IDF v6.1.1, esp32p4, board=${{ matrix.board }})
         uses: espressif/esp-idf-ci-action@v1
         with:
-          esp_idf_version: v5.4.4
+          esp_idf_version: v6.1.1
           target: esp32p4
           path: bimmerz-box/firmware
 
@@ -126,7 +103,7 @@ jobs:
             echo "| Field | Value |"
             echo "|---|---|"
             echo "| Version | \`${{ steps.stage.outputs.version }}\` |"
-            echo "| ediabasx-embedded ref | \`${{ inputs.ediabasx_embedded_ref || env.EDIABASX_EMBEDDED_DEFAULT_REF }}\` |"
+            echo "| ediabasx-embedded | \`$(git -C bimmerz-box/deps/ediabasx-embedded rev-parse --short HEAD)\` |"
             for f in artefacts/*-${{ matrix.board }}-${{ steps.stage.outputs.version }}.*; do
               SIZE=$(numfmt --to=iec --suffix=B --format="%.1f" "$(stat -c%s "$f")")
               echo "| \`$(basename "$f")\` | $SIZE |"
